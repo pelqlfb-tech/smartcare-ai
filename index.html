@@ -60,6 +60,11 @@ footer{text-align:center;color:#8491a3;padding:25px;font-size:13px}
     <input id="customer" required placeholder="Enter your name">
     <label>Email Address</label>
     <input id="email" type="email" placeholder="Enter your email">
+    <label>Order ID</label>
+<input id="orderId" placeholder="Enter your order ID">
+
+<label>Previous Purchases</label>
+<input id="purchaseCount" type="number" min="0" value="0" placeholder="Number of previous purchases">
     <label>Complaint Type</label>
     <select id="category">
       <option>General Complaint</option>
@@ -151,12 +156,14 @@ document.getElementById("complaintForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const btn=document.getElementById("submitBtn");
   const result=document.getElementById("result");
-  const complaint={
-    customer:document.getElementById("customer").value,
-    email:document.getElementById("email").value,
-    category:document.getElementById("category").value,
-    message:document.getElementById("message").value
-  };
+const complaint={
+  customer:document.getElementById("customer").value,
+  email:document.getElementById("email").value,
+  orderId:document.getElementById("orderId").value,
+  purchaseCount:Number(document.getElementById("purchaseCount").value),
+  category:document.getElementById("category").value,
+  message:document.getElementById("message").value
+};
   btn.disabled=true;btn.textContent="Analyzing...";
   result.style.display="block";
   result.textContent="SmartCare AI is analyzing your complaint...";
