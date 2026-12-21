@@ -130,7 +130,7 @@ function renderDashboard(){
       <td>${safe(x.department)}</td>
       <td><span class="tag">${safe(x.status)}</span></td>
       <td>
-  ${c.status === "Resolved"
+  ${x.status === "Resolved"
     ? '<button disabled>Resolved</button>'
     : `<button onclick="resolveComplaint(${i})">Resolve</button>`}
 </td>
