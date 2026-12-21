@@ -190,6 +190,13 @@ const complaint={
     };
     complaints.unshift(record);save();renderDashboard();
     result.textContent="Complaint analyzed successfully!\n\n"+
+  "Customer Type: "+(analysis.customerType||"Not classified")+"\n"+
+  "Category: "+record.category+"\n"+
+  "Priority: "+record.priority+"\n"+
+  "Department: "+record.department+"\n"+
+  "Suggested solution: "+(analysis.suggested_solution||"Review the complaint")+"\n"+
+  "Customer Reply: "+(analysis.customerReply||"Your complaint has been received and is being reviewed.")+"\n"+
+  "Summary: "+record.summary+"\n\nYour complaint has been recorded.";
       "Category: "+record.category+"\n"+
       "Priority: "+record.priority+"\n"+
       "Department: "+record.department+"\n"+
