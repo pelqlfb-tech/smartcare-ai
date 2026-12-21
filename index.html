@@ -129,7 +129,11 @@ function renderDashboard(){
       <td><span class="tag ${String(x.priority).toLowerCase()}">${safe(x.priority)}</span></td>
       <td>${safe(x.department)}</td>
       <td><span class="tag">${safe(x.status)}</span></td>
-      <td><button onclick="resolveComplaint(${i})">Resolve</button></td>
+      <td>
+  ${c.status === "Resolved"
+    ? '<button disabled>Resolved</button>'
+    : `<button onclick="resolveComplaint(${i})">Resolve</button>`}
+</td>
     </tr>`).join("");
 }
 function safe(value){
