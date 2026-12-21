@@ -4,47 +4,63 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartCare AI | Customer Support</title>
+<title>SmartCare AI - Support Management</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#17243b}
-header{background:#172d50;color:white;padding:22px 7%;display:flex;align-items:center;justify-content:space-between}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#1b2940}
+header{background:#172d50;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:23px;font-weight:bold}
 .logo span{color:#55d6be}
-.status{font-size:13px;color:#b9e9df}
-main{max-width:850px;margin:45px auto;padding:0 18px}
-.card{background:white;border-radius:18px;padding:28px;box-shadow:0 8px 30px #19365b12}
-h1{margin:0 0 10px;font-size:27px}
-.intro{color:#68768b;line-height:1.6;margin-bottom:25px}
-label{display:block;font-weight:bold;margin:18px 0 9px}
-input,textarea,select{width:100%;padding:14px;border:1px solid #dce3ed;border-radius:9px;font-size:15px;background:#fbfcfe}
-textarea{height:125px;resize:vertical}
-button{background:#1769aa;color:white;border:0;border-radius:9px;padding:14px 22px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:18px}
-button:disabled{opacity:.6;cursor:wait}
-.result{display:none;margin-top:25px;padding:20px;background:#f0f8f7;border:1px solid #d2ebe5;border-radius:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
-.error{background:#fff3f1;border-color:#f3d1cb}
-footer{text-align:center;color:#8290a2;font-size:13px;margin:25px}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+nav button{margin:0;background:#294365}
+nav button.active{background:#168b91}
+main{max-width:1100px;margin:30px auto;padding:0 18px}
+.panel{background:white;border-radius:15px;padding:25px;box-shadow:0 5px 25px #19365b10;margin-bottom:22px}
+h1{margin-top:0;font-size:27px}
+.muted{color:#718096;line-height:1.5}
+label{display:block;font-weight:bold;margin:17px 0 8px}
+input,textarea,select{width:100%;padding:13px;border:1px solid #dce3ed;border-radius:8px;font-size:15px}
+textarea{height:110px;resize:vertical}
+button{background:#1769aa;color:white;border:0;border-radius:8px;padding:12px 18px;font-size:14px;font-weight:bold;cursor:pointer;margin-top:16px}
+button:disabled{opacity:.6}
+.result{display:none;margin-top:20px;padding:18px;background:#eef8f5;border:1px solid #d2ebe5;border-radius:10px;white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:20px 0}
+.stat{padding:20px;border-radius:12px;background:#f5f8fc;border:1px solid #e5ebf3}
+.stat strong{display:block;font-size:27px;margin-top:10px;color:#1769aa}
+.stat small{color:#718096}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:13px;border-bottom:1px solid #edf0f5;font-size:13px}
+th{color:#718096;background:#f8fafc}
+.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#edf2f7;font-size:12px}
+.high{background:#ffe7e5;color:#b42318}
+.medium{background:#fff3d7;color:#946200}
+.low{background:#e5f5ec;color:#167447}
+.hidden{display:none}
+.empty{text-align:center;color:#8491a3;padding:25px}
+footer{text-align:center;color:#8491a3;padding:25px;font-size:13px}
+@media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}header{align-items:flex-start;gap:12px;flex-direction:column}.panel{padding:18px}}
 </style>
 </head>
 <body>
 <header>
   <div class="logo">SmartCare <span>AI</span></div>
-  <div class="status">● AI Support System</div>
+  <nav>
+    <button class="active" id="customerTab" onclick="showPage('customer')">Customer</button>
+    <button id="adminTab" onclick="showPage('admin')">Admin Dashboard</button>
+  </nav>
 </header>
 
 <main>
-<div class="card">
+<section id="customerPage" class="panel">
   <h1>How can we help you?</h1>
-  <p class="intro">Submit your complaint below. Our AI assistant will analyze it, identify its priority and suggest the appropriate solution.</p>
-
+  <p class="muted">Submit your complaint and our AI assistant will analyze it and suggest the next steps.</p>
   <form id="complaintForm">
-    <label for="customer">Your Name</label>
-    <input id="customer" placeholder="Enter your name" required>
-
-    <label for="email">Email Address</label>
+    <label>Your Name</label>
+    <input id="customer" required placeholder="Enter your name">
+    <label>Email Address</label>
     <input id="email" type="email" placeholder="Enter your email">
-
-    <label for="category">Complaint Type</label>
+    <label>Complaint Type</label>
     <select id="category">
       <option>General Complaint</option>
       <option>Damaged Product</option>
@@ -53,63 +69,128 @@ footer{text-align:center;color:#8290a2;font-size:13px;margin:25px}
       <option>Payment Issue</option>
       <option>Other</option>
     </select>
-
-    <label for="message">Describe Your Complaint</label>
-    <textarea id="message" placeholder="Please explain what happened..." required></textarea>
-
+    <label>Describe Your Complaint</label>
+    <textarea id="message" required placeholder="Explain what happened..."></textarea>
     <button id="submitBtn" type="submit">Submit Complaint</button>
   </form>
-
   <div id="result" class="result"></div>
-</div>
-<footer>SmartCare AI · Intelligent Customer Support Automation · Demo Project</footer>
+</section>
+
+<section id="adminPage" class="hidden">
+  <div class="panel">
+    <h1>Admin Dashboard</h1>
+    <p class="muted">Monitor and manage customer complaints analyzed by SmartCare AI.</p>
+    <div class="stats">
+      <div class="stat">Total Complaints<strong id="total">0</strong></div>
+      <div class="stat">High Priority<strong id="highCount">0</strong></div>
+      <div class="stat">Pending<strong id="pending">0</strong></div>
+      <div class="stat">Resolved<strong id="resolved">0</strong></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Complaint Records</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Customer</th><th>Category</th><th>Priority</th><th>Department</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody id="records"></tbody>
+      </table>
+      <div id="empty" class="empty">No complaints have been submitted yet.</div>
+    </div>
+    <button onclick="clearRecords()" style="background:#64748b">Clear Demo Records</button>
+  </div>
+</section>
 </main>
+<footer>SmartCare AI · Intelligent Customer Support Automation · Demo Project</footer>
 
 <script>
-const WEBHOOK_URL = "https://lfbpel.app.n8n.cloud/webhook/smartcare";
+const WEBHOOK_URL="https://lfbpel.app.n8n.cloud/webhook/smartcare";
+let complaints=JSON.parse(localStorage.getItem("smartcare_complaints")||"[]");
 
-const form = document.getElementById("complaintForm");
-const result = document.getElementById("result");
-const button = document.getElementById("submitBtn");
-
-form.addEventListener("submit", async function(e) {
+function showPage(page){
+  document.getElementById("customerPage").classList.toggle("hidden",page!=="customer");
+  document.getElementById("adminPage").classList.toggle("hidden",page!=="admin");
+  document.getElementById("customerTab").classList.toggle("active",page==="customer");
+  document.getElementById("adminTab").classList.toggle("active",page==="admin");
+  renderDashboard();
+}
+function save(){localStorage.setItem("smartcare_complaints",JSON.stringify(complaints));}
+function renderDashboard(){
+  document.getElementById("total").textContent=complaints.length;
+  document.getElementById("highCount").textContent=complaints.filter(x=>x.priority==="High").length;
+  document.getElementById("pending").textContent=complaints.filter(x=>x.status==="Pending").length;
+  document.getElementById("resolved").textContent=complaints.filter(x=>x.status==="Resolved").length;
+  document.getElementById("empty").style.display=complaints.length?"none":"block";
+  document.getElementById("records").innerHTML=complaints.map((x,i)=>`
+    <tr>
+      <td>${safe(x.customer)}</td>
+      <td>${safe(x.category)}</td>
+      <td><span class="tag ${String(x.priority).toLowerCase()}">${safe(x.priority)}</span></td>
+      <td>${safe(x.department)}</td>
+      <td><span class="tag">${safe(x.status)}</span></td>
+      <td><button onclick="resolveComplaint(${i})">Resolve</button></td>
+    </tr>`).join("");
+}
+function safe(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function resolveComplaint(i){
+  complaints[i].status="Resolved";save();renderDashboard();
+}
+function clearRecords(){
+  if(confirm("Clear all demo records?")){
+    complaints=[];save();renderDashboard();
+  }
+}
+document.getElementById("complaintForm").addEventListener("submit",async e=>{
   e.preventDefault();
-
-  const complaint = {
-    customer: document.getElementById("customer").value,
-    email: document.getElementById("email").value,
-    category: document.getElementById("category").value,
-    message: document.getElementById("message").value
+  const btn=document.getElementById("submitBtn");
+  const result=document.getElementById("result");
+  const complaint={
+    customer:document.getElementById("customer").value,
+    email:document.getElementById("email").value,
+    category:document.getElementById("category").value,
+    message:document.getElementById("message").value
   };
-
-  button.disabled = true;
-  button.textContent = "Analyzing complaint...";
-  result.style.display = "block";
-  result.classList.remove("error");
-  result.textContent = "SmartCare AI is analyzing your complaint. Please wait...";
-
-  try {
-    const response = await fetch(WEBHOOK_URL, {
-      method: "POST",
-      headers: {"Content-Type": "text/plain"},
-      body: JSON.stringify(complaint)
+  btn.disabled=true;btn.textContent="Analyzing...";
+  result.style.display="block";
+  result.textContent="SmartCare AI is analyzing your complaint...";
+  try{
+    const response=await fetch(WEBHOOK_URL,{
+      method:"POST",
+      headers:{"Content-Type":"text/plain"},
+      body:JSON.stringify(complaint)
     });
-
-    if (!response.ok) throw new Error("Server returned status " + response.status);
-
-    const data = await response.json();
-    result.textContent = typeof data.analysis === "string"
-      ? data.analysis
-      : JSON.stringify(data.analysis || data, null, 2);
-
-  } catch (error) {
-    result.classList.add("error");
-    result.textContent = "Unable to process your complaint. Please try again.";
-  } finally {
-    button.disabled = false;
-    button.textContent = "Submit Complaint";
+    if(!response.ok)throw new Error("Server error: "+response.status);
+    const data=await response.json();
+    let analysis=data.analysis??data;
+    if(typeof analysis==="string"){
+      try{analysis=JSON.parse(analysis)}catch{}
+    }
+    const record={
+      ...complaint,
+      priority:analysis.priority||"Medium",
+      department:analysis.department||"Customer Support",
+      category:analysis.category||complaint.category,
+      summary:analysis.summary||complaint.message,
+      status:"Pending",
+      date:new Date().toISOString()
+    };
+    complaints.unshift(record);save();renderDashboard();
+    result.textContent="Complaint analyzed successfully!\n\n"+
+      "Category: "+record.category+"\n"+
+      "Priority: "+record.priority+"\n"+
+      "Department: "+record.department+"\n"+
+      "Suggested solution: "+(analysis.suggested_solution||"Review the complaint")+"\n"+
+      "Summary: "+record.summary+"\n\nYour complaint has been recorded.";
+  }catch(err){
+    result.textContent="Unable to analyze the complaint. Please try again.\n"+err.message;
+  }finally{
+    btn.disabled=false;btn.textContent="Submit Complaint";
   }
 });
+renderDashboard();
 </script>
 </body>
 </html>
