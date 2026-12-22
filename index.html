@@ -226,15 +226,21 @@ function safe(value){
 function searchComplaints(){
   const query=document.getElementById("complaintSearch").value.toLowerCase();
   const status=document.getElementById("statusFilter").value;
+  const priority=document.getElementById("priorityFilter").value;
 
   document.querySelectorAll("#records tr").forEach(row=>{
-    const matchesSearch=row.textContent.toLowerCase().includes(query);
-    const matchesStatus=status==="All" || row.textContent.includes(status);
+    const text=row.textContent.toLowerCase();
 
-    row.style.display=matchesSearch && matchesStatus ? "" : "none";
+    const matchesSearch=text.includes(query);
+    const matchesStatus=status==="All" || text.includes(status.toLowerCase());
+
+    const priorityCell=row.cells[3].textContent.trim().toLowerCase();
+    const matchesPriority=priority==="All" ||
+      priorityCell.startsWith(priority.toLowerCase());
+
+    row.style.display=matchesSearch && matchesStatus && matchesPriority ? "" : "none";
   });
 }
-
 function renderDashboard(){
   document.getElementById("total").textContent=complaints.length;
   document.getElementById("highCount").textContent=complaints.filter(x=>String(x.priority).toLowerCase().startsWith("high")).length;
