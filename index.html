@@ -13,49 +13,57 @@ header{background:linear-gradient(120deg,#102746,#174b72);color:white;padding:20
 .logo{font-size:25px;font-weight:800}
 .logo span{color:#42dfc2}
 nav{display:flex;gap:10px;flex-wrap:wrap}
-button{background:#167d91;color:white;border:0;border-radius:9px;padding:12px 19px;font-size:14px;font-weight:700;cursor:pointer;margin-top:16px}
+button{background:#167d91;color:white;border:0;border-radius:9px;padding:11px 16px;font-size:13px;font-weight:700;cursor:pointer;margin:3px}
 button:hover{background:#116477}
 button:disabled{opacity:.6;cursor:not-allowed}
 nav button{margin:0;background:#ffffff20}
 nav button.active{background:#20a99e}
-main{max-width:1120px;margin:35px auto;padding:0 20px}
+main{max-width:1200px;margin:35px auto;padding:0 20px}
 .panel{background:white;border-radius:16px;padding:28px;box-shadow:0 8px 30px #19325510;border:1px solid #e9eef5;margin-bottom:24px}
 h1{margin-top:0;font-size:29px;color:#163657}
 h2{color:#163657}
 .muted{color:#718096;line-height:1.7}
 label{display:block;font-weight:650;font-size:14px;margin:18px 0 8px}
-input,textarea,select{width:100%;padding:14px;border:1px solid #dce5ef;border-radius:9px;font-size:15px;background:#fbfcfe}
+input,textarea,select{width:100%;padding:13px;border:1px solid #dce5ef;border-radius:9px;font-size:14px;background:#fbfcfe;color:#172b4d}
 textarea{height:120px;resize:vertical}
-#submitBtn{width:100%;background:linear-gradient(100deg,#167d91,#20a99e);margin-top:24px}
+#submitBtn{width:100%;background:linear-gradient(100deg,#167d91,#20a99e);margin-top:24px;padding:14px}
 .result{display:none;margin-top:22px;padding:20px;background:#f0faf8;border:1px solid #ccebe3;border-left:5px solid #20a99e;border-radius:12px;white-space:pre-wrap;line-height:1.8;overflow-wrap:anywhere}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0}
 .stat{padding:21px;border-radius:13px;background:#f5f8fc;border:1px solid #e3ebf5;color:#62748a;font-weight:600}
 .stat strong{display:block;font-size:30px;margin-top:12px;color:#167d91}
 .table-wrap{overflow-x:auto;margin-top:18px}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{text-align:left;padding:14px;border-bottom:1px solid #edf1f6;font-size:13px}
+table{width:100%;border-collapse:collapse;min-width:1100px}
+th,td{text-align:left;padding:13px;border-bottom:1px solid #edf1f6;font-size:13px;vertical-align:top}
 th{color:#61738b;background:#f6f9fc;text-transform:uppercase}
 .tag{display:inline-block;padding:6px 10px;border-radius:20px;background:#edf2f7;font-size:12px;font-weight:700}
 .high{background:#ffe8e7;color:#b42318}
 .medium{background:#fff3d7;color:#946200}
 .low{background:#e5f5ec;color:#167447}
-.hidden{display:none}
+.hidden{display:none!important}
 .empty{text-align:center;color:#8491a3;padding:25px}
 .chart-area{height:230px;position:relative}
 canvas{width:100%;height:100%}
 footer{text-align:center;color:#8491a3;padding:28px;font-size:13px}
+.modal-overlay{position:fixed;inset:0;background:#102746bb;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:white;width:100%;max-width:650px;max-height:85vh;overflow-y:auto;padding:28px;border-radius:16px;box-shadow:0 10px 40px #0003}
+.detail-item{padding:10px 0;border-bottom:1px solid #edf1f6;line-height:1.7}
+.detail-item strong{color:#163657}
+.filter-area{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:15px 0}
+.filter-area input,.filter-area select{margin:0}
 @media(max-width:700px){
 .stats{grid-template-columns:repeat(2,1fr)}
 header{align-items:flex-start;gap:15px;flex-direction:column}
 .panel{padding:20px}
 main{padding:0 13px}
 h1{font-size:24px}
+.filter-area{grid-template-columns:1fr}
 }
 @media(max-width:420px){.stats{grid-template-columns:1fr}}
 </style>
 </head>
 
 <body>
+
 <header>
   <div class="logo">SmartCare <span>AI</span></div>
   <nav>
@@ -65,11 +73,13 @@ h1{font-size:24px}
 </header>
 
 <main>
+
 <section id="customerPage" class="panel">
   <h1>How can we help you?</h1>
   <p class="muted">Submit your complaint and our AI assistant will analyze it and suggest the next steps.</p>
 
   <form id="complaintForm">
+
     <label>Your Name</label>
     <input id="customer" required placeholder="Enter your name">
 
@@ -97,35 +107,28 @@ h1{font-size:24px}
 
     <button id="submitBtn" type="submit">Submit Complaint</button>
   </form>
+
   <div id="result" class="result"></div>
 </section>
 
 <section id="adminPage" class="hidden">
+
   <div class="panel">
     <h1>Admin Dashboard</h1>
     <p class="muted">Monitor and manage customer complaints analyzed by SmartCare AI.</p>
 
     <div class="stats">
+
       <div class="stat">Total Complaints<strong id="total">0</strong></div>
       <div class="stat">High Priority<strong id="highCount">0</strong></div>
       <div class="stat">Pending<strong id="pending">0</strong></div>
       <div class="stat">Resolved<strong id="resolved">0</strong></div>
       <div class="stat">Loyal Customers<strong id="loyalCount">0</strong></div>
       <div class="stat">Regular Customers<strong id="regularCount">0</strong></div>
-      <div class="stat">
-  Positive Sentiment
-  <strong id="positiveCount">0</strong>
-</div>
+      <div class="stat">Positive Sentiment<strong id="positiveCount">0</strong></div>
+      <div class="stat">Neutral Sentiment<strong id="neutralCount">0</strong></div>
+      <div class="stat">Negative Sentiment<strong id="negativeCount">0</strong></div>
 
-<div class="stat">
-  Neutral Sentiment
-  <strong id="neutralCount">0</strong>
-</div>
-
-<div class="stat">
-  Negative Sentiment
-  <strong id="negativeCount">0</strong>
-</div>
     </div>
   </div>
 
@@ -133,120 +136,127 @@ h1{font-size:24px}
     <h2>Complaint Analytics</h2>
     <p class="muted">Overview of complaint priorities</p>
     <div class="chart-area">
-      <canvas id="priorityChart" height="110"></canvas>
+      <canvas id="priorityChart"></canvas>
     </div>
   </div>
 
+  <div class="panel">
 
-<div class="panel">
-  <h2>Complaint Records</h2>
- <p class="muted" id="filterCount">Showing 0 complaints</p> 
-  <button onclick="resetFilters()" style="background:#64748b;margin-top:0">
-  Reset Filters
-</button>
+    <h2>Complaint Records</h2>
 
-  <div style="margin:15px 0">
+    <p class="muted" id="filterCount">Showing 0 of 0 complaints</p>
 
-    <input
-      type="text"
-      id="complaintSearch"
-      placeholder="Search complaints..."
-      oninput="searchComplaints()"
-      style="width:100%;padding:12px;margin-bottom:12px;border:1px solid #ddd;border-radius:8px"
-    >
+    <button onclick="resetFilters()" style="background:#64748b">
+      Reset Filters
+    </button>
 
-    <select id="statusFilter" onchange="searchComplaints()"
-      style="width:100%;padding:12px;margin-bottom:12px;border:1px solid #ddd;border-radius:8px">
-      <option value="All">All Statuses</option>
-      <option value="Pending">Pending</option>
-      <option value="Resolved">Resolved</option>
-    </select>
+    <div class="filter-area">
 
-    <select id="priorityFilter" onchange="searchComplaints()"
-      style="width:100%;padding:12px;margin-bottom:12px;border:1px solid #ddd;border-radius:8px">
-      <option value="All">All Priorities</option>
-      <option value="High">High Priority</option>
-      <option value="Medium">Medium Priority</option>
-      <option value="Low">Low Priority</option>
-    </select>
-    <select id="sentimentFilter" onchange="searchComplaints()"
-  style="width:100%;padding:12px;margin-bottom:12px;border:1px solid #ddd;border-radius:8px">
+      <input
+        type="text"
+        id="complaintSearch"
+        placeholder="Search complaints..."
+        oninput="searchComplaints()"
+      >
 
-  <option value="All">All Sentiments</option>
-  <option value="Positive">Positive Sentiment</option>
-  <option value="Neutral">Neutral Sentiment</option>
-  <option value="Negative">Negative Sentiment</option>
+      <select id="statusFilter" onchange="searchComplaints()">
+        <option value="All">All Statuses</option>
+        <option value="Pending">Pending</option>
+        <option value="Resolved">Resolved</option>
+      </select>
 
-</select>
+      <select id="priorityFilter" onchange="searchComplaints()">
+        <option value="All">All Priorities</option>
+        <option value="High">High Priority</option>
+        <option value="Medium">Medium Priority</option>
+        <option value="Low">Low Priority</option>
+      </select>
 
-  </div>
+      <select id="sentimentFilter" onchange="searchComplaints()">
+        <option value="All">All Sentiments</option>
+        <option value="Positive">Positive Sentiment</option>
+        <option value="Neutral">Neutral Sentiment</option>
+        <option value="Negative">Negative Sentiment</option>
+      </select>
 
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Customer</th>
-          <th>Date</th>
-          <th>Category</th>
-          <th>Priority</th>
-          <th>Department</th>
-          <th>Sentiment</th>
-          <th>Suggested Solution</th>
-          <th>Customer Reply</th>
-          <th>Complaint Summary</th>
-          <th>Status</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-      <tbody id="records"></tbody>
-    </table>
-
-    <div id="empty" class="empty">
-      No complaints have been submitted yet.
     </div>
+
+    <div class="table-wrap">
+
+      <table>
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Date</th>
+            <th>Category</th>
+            <th>Priority</th>
+            <th>Department</th>
+            <th>Assigned Employee</th>
+            <th>Sentiment</th>
+            <th>Suggested Solution</th>
+            <th>Customer Reply</th>
+            <th>Complaint Summary</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody id="records"></tbody>
+      </table>
+
+      <div id="empty" class="empty">
+        No complaints have been submitted yet.
+      </div>
+
+      <div id="noResults" class="empty" style="display:none">
+        No matching complaints found.
+      </div>
+
+    </div>
+
+    <button onclick="clearRecords()" style="background:#64748b;margin-top:20px">
+      Clear Demo Records
+    </button>
+
   </div>
 
-  <button onclick="clearRecords()" style="background:#64748b">
-    Clear Demo Records
-  </button>
-</div>
 </section>
-  
-<div id="detailsModal" class="hidden"
-  style="position:fixed;inset:0;background:#10274699;
-  z-index:1000;display:none;align-items:center;
-  justify-content:center;padding:20px">
 
-  <div style="background:white;width:100%;max-width:650px;
-    max-height:85vh;overflow-y:auto;padding:28px;
-    border-radius:16px;box-shadow:0 10px 40px #0003">
+</main>
+
+<!-- Complaint Details Modal -->
+
+<div id="detailsModal" class="modal-overlay">
+
+  <div class="modal-box">
 
     <h2>Complaint Details</h2>
 
     <div id="detailsContent"></div>
 
-    <button onclick="closeDetails()"
-      style="background:#64748b">
+    <button onclick="closeDetails()" style="background:#64748b">
       Close
     </button>
 
   </div>
+
 </div>
 
-</main>
-
-<footer>SmartCare AI · Intelligent Customer Support Automation · Demo Project</footer>
+<footer>
+SmartCare AI · Intelligent Customer Support Automation · Demo Project
+</footer>
 
 <script>
-const WEBHOOK_URL="https://lfbpel.app.n8n.cloud/webhook/smartcare";
-let complaints=JSON.parse(localStorage.getItem("smartcare_complaints")||"[]");
 
-function showPage(page){
-  document.getElementById("customerPage").classList.toggle("hidden",page!=="customer");
-  document.getElementById("adminPage").classList.toggle("hidden",page!=="admin");
-  document.getElementById("customerTab").classList.toggle("active",page==="customer");
-  document.getElementById("adminTab").classList.toggle("active",page==="admin");
-  renderDashboard();
+const WEBHOOK_URL="https://lfbpel.app.n8n.cloud/webhook/smartcare";
+
+let complaints=[];
+
+try{
+  complaints=JSON.parse(localStorage.getItem("smartcare_complaints")||"[]");
+  if(!Array.isArray(complaints)) complaints=[];
+}catch{
+  complaints=[];
 }
 
 function save(){
@@ -255,300 +265,528 @@ function save(){
 
 function safe(value){
   return String(value??"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
   }[c]));
 }
 
-function searchComplaints(){
-  const query = document.getElementById("complaintSearch").value.toLowerCase();
-  const status = document.getElementById("statusFilter").value;
-  const priority = document.getElementById("priorityFilter").value;
-  const sentiment = document.getElementById("sentimentFilter").value;
+function showPage(page){
 
-  const rows = document.querySelectorAll("#records tr");
+  document.getElementById("customerPage").classList.toggle("hidden",page!=="customer");
 
-  rows.forEach(row => {
-    const index = Number(row.dataset.index);
-    const complaint = complaints[index];
+  document.getElementById("adminPage").classList.toggle("hidden",page!=="admin");
 
-    if (!complaint) return;
+  document.getElementById("customerTab").classList.toggle("active",page==="customer");
 
-    const matchesSearch = row.textContent.toLowerCase().includes(query);
+  document.getElementById("adminTab").classList.toggle("active",page==="admin");
 
-    const matchesStatus =
-      status === "All" || complaint.status === status;
-
-    const matchesPriority =
-      priority === "All" ||
-      String(complaint.priority).toLowerCase().startsWith(priority.toLowerCase());
-
-    const matchesSentiment =
-      sentiment === "All" ||
-      (complaint.sentiment || "Neutral") === sentiment;
-
-    row.style.display =
-      matchesSearch && matchesStatus &&
-      matchesPriority && matchesSentiment ? "" : "none";
-  });
-  const visibleCount = [...rows].filter(
-  row => row.style.display !== "none"
-).length;
-
-document.getElementById("filterCount").textContent =
-  `Showing ${visibleCount} of ${complaints.length} complaints`;
+  renderDashboard();
 }
+
+function searchComplaints(){
+
+  const query=document.getElementById("complaintSearch").value.toLowerCase();
+
+  const status=document.getElementById("statusFilter").value;
+
+  const priority=document.getElementById("priorityFilter").value;
+
+  const sentiment=document.getElementById("sentimentFilter").value;
+
+  const rows=document.querySelectorAll("#records tr");
+
+  let visibleCount=0;
+
+  rows.forEach(row=>{
+
+    const index=Number(row.dataset.index);
+
+    const complaint=complaints[index];
+
+    if(!complaint) return;
+
+    const text=row.textContent.toLowerCase();
+
+    const matchesSearch=text.includes(query);
+
+    const matchesStatus=status==="All" || complaint.status===status;
+
+    const matchesPriority=priority==="All" ||
+      String(complaint.priority||"").toLowerCase().startsWith(priority.toLowerCase());
+
+    const matchesSentiment=sentiment==="All" ||
+      (complaint.sentiment||"Neutral")===sentiment;
+
+    const visible=matchesSearch && matchesStatus &&
+      matchesPriority && matchesSentiment;
+
+    row.style.display=visible?"":"none";
+
+    if(visible) visibleCount++;
+
+  });
+
+  document.getElementById("filterCount").textContent=
+    `Showing ${visibleCount} of ${complaints.length} complaints`;
+
+  document.getElementById("empty").style.display=
+    complaints.length===0?"block":"none";
+
+  document.getElementById("noResults").style.display=
+    complaints.length>0 && visibleCount===0?"block":"none";
+}
+
 function resetFilters(){
+
   document.getElementById("complaintSearch").value="";
+
   document.getElementById("statusFilter").value="All";
+
   document.getElementById("priorityFilter").value="All";
+
   document.getElementById("sentimentFilter").value="All";
 
   searchComplaints();
-}  
+}
 
 function renderDashboard(){
+
   document.getElementById("total").textContent=complaints.length;
-  document.getElementById("highCount").textContent=complaints.filter(x=>String(x.priority).toLowerCase().startsWith("high")).length;
-  document.getElementById("pending").textContent=complaints.filter(x=>x.status==="Pending").length;
-  document.getElementById("resolved").textContent=complaints.filter(x=>x.status==="Resolved").length;
-  document.getElementById("loyalCount").textContent=complaints.filter(x=>x.customerType==="Loyal").length;
-  document.getElementById("regularCount").textContent=complaints.filter(x=>x.customerType==="Regular").length;
 
-  document.getElementById("positiveCount").textContent=complaints.filter(x=>x.sentiment==="Positive").length;
-  document.getElementById("neutralCount").textContent=complaints.filter(x=>x.sentiment==="Neutral").length;
-  document.getElementById("negativeCount").textContent=complaints.filter(x=>x.sentiment==="Negative").length;
+  document.getElementById("highCount").textContent=
+    complaints.filter(x=>String(x.priority||"").toLowerCase().startsWith("high")).length;
 
-  document.getElementById("empty").style.display=complaints.length?"none":"block";
+  document.getElementById("pending").textContent=
+    complaints.filter(x=>x.status==="Pending").length;
+
+  document.getElementById("resolved").textContent=
+    complaints.filter(x=>x.status==="Resolved").length;
+
+  document.getElementById("loyalCount").textContent=
+    complaints.filter(x=>x.customerType==="Loyal").length;
+
+  document.getElementById("regularCount").textContent=
+    complaints.filter(x=>x.customerType==="Regular").length;
+
+  document.getElementById("positiveCount").textContent=
+    complaints.filter(x=>x.sentiment==="Positive").length;
+
+  document.getElementById("neutralCount").textContent=
+    complaints.filter(x=>(x.sentiment||"Neutral")==="Neutral").length;
+
+  document.getElementById("negativeCount").textContent=
+    complaints.filter(x=>x.sentiment==="Negative").length;
 
   document.getElementById("records").innerHTML=complaints.map((x,i)=>`
-    <tr data-index="${i}">
-      <td>${safe(x.customer)}</td>
-      <td>${x.date ? new Date(x.date).toLocaleDateString() : "N/A"}</td>
-      <td>${safe(x.category)}</td>
-      <td><span class="tag ${String(x.priority).toLowerCase()}">${safe(x.priority)}</span></td>
-      <td>${safe(x.department)}</td>
-<td>${safe(x.sentiment||"Neutral")}</td>
-<td>${safe(x.suggested_solution||"Not available")}</td>
-<td>${safe(x.customerReply||"Not available")}</td>
-<td>${safe(x.summary||"No summary available")}</td>
-<td><span class="tag">${safe(x.status)}</span></td>
-      <td>
-  <button onclick="viewDetails(${i})"
-    style="background:#167d91;margin:3px">
-    View Details
-  </button>
 
-  ${x.status==="Resolved"
-    ? '<button disabled>Resolved</button>'
-    : `<button onclick="resolveComplaint(${i})">Resolve</button>`}
-</td>
+    <tr data-index="${i}">
+
+      <td>${safe(x.customer)}</td>
+
+      <td>${x.date?safe(new Date(x.date).toLocaleDateString()):"N/A"}</td>
+
+      <td>${safe(x.category)}</td>
+
+      <td>
+        <span class="tag ${String(x.priority||"").toLowerCase().split(" ")[0]}">
+          ${safe(x.priority||"Medium")}
+        </span>
+      </td>
+
+      <td>${safe(x.department||"Customer Support")}</td>
+
+      <td>
+        <select onchange="assignEmployee(${i},this.value)">
+          <option value="" ${!x.employee?"selected":""}>Unassigned</option>
+          <option value="Ahmed" ${x.employee==="Ahmed"?"selected":""}>Ahmed</option>
+          <option value="Sara" ${x.employee==="Sara"?"selected":""}>Sara</option>
+          <option value="Youssef" ${x.employee==="Youssef"?"selected":""}>Youssef</option>
+          <option value="Mariam" ${x.employee==="Mariam"?"selected":""}>Mariam</option>
+        </select>
+      </td>
+
+      <td>${safe(x.sentiment||"Neutral")}</td>
+
+      <td>${safe(x.suggested_solution||"Not available")}</td>
+
+      <td>${safe(x.customerReply||"Not available")}</td>
+
+      <td>${safe(x.summary||"No summary available")}</td>
+
+      <td><span class="tag">${safe(x.status||"Pending")}</span></td>
+
+      <td>
+
+        <button onclick="viewDetails(${i})">
+          View Details
+        </button>
+
+        ${x.status==="Resolved"
+          ? '<button disabled>Resolved</button>'
+          : `<button onclick="resolveComplaint(${i})">Resolve</button>`}
+
+      </td>
+
     </tr>
+
   `).join("");
 
   drawPriorityChart();
+
   searchComplaints();
 }
+
 function drawPriorityChart(){
+
   const canvas=document.getElementById("priorityChart");
+
   if(!canvas)return;
 
   const rect=canvas.getBoundingClientRect();
+
   if(!rect.width)return;
 
   const ratio=window.devicePixelRatio||1;
+
   canvas.width=rect.width*ratio;
+
   canvas.height=rect.height*ratio;
 
   const ctx=canvas.getContext("2d");
-  ctx.scale(ratio,ratio);
+
+  ctx.setTransform(ratio,0,0,ratio,0,0);
 
   const values=[
-    complaints.filter(x=>x.priority==="High").length,
-    complaints.filter(x=>x.priority==="Medium").length,
-    complaints.filter(x=>x.priority==="Low").length
+    complaints.filter(x=>String(x.priority||"").toLowerCase().startsWith("high")).length,
+    complaints.filter(x=>String(x.priority||"").toLowerCase().startsWith("medium")).length,
+    complaints.filter(x=>String(x.priority||"").toLowerCase().startsWith("low")).length
   ];
 
   const labels=["High","Medium","Low"];
+
   const colors=["#dc5555","#e8ad43","#20a080"];
+
   const max=Math.max(1,...values);
+
   const width=rect.width;
+
   const height=rect.height;
+
   const left=55;
+
   const barWidth=Math.min(65,(width-100)/3);
+
   const gap=(width-110-barWidth*3)/2;
 
   ctx.font="13px Arial";
+
   ctx.textBaseline="middle";
 
   values.forEach((value,i)=>{
+
     const x=left+i*(barWidth+gap);
+
     const barHeight=(value/max)*(height-65);
+
     const y=height-35-barHeight;
 
     ctx.fillStyle="#edf1f6";
+
     ctx.fillRect(x,35,barWidth,height-70);
 
     ctx.fillStyle=colors[i];
+
     ctx.fillRect(x,y,barWidth,barHeight);
 
     ctx.fillStyle="#30445f";
+
     ctx.textAlign="center";
+
     ctx.fillText(labels[i],x+barWidth/2,height-17);
+
     ctx.fillText(String(value),x+barWidth/2,Math.max(17,y-12));
+
   });
 }
 
 function viewDetails(i){
-  const x = complaints[i];
 
-  if(!x) return;
+  const x=complaints[i];
 
-  document.getElementById("detailsContent").innerHTML = `
-    <div style="line-height:2">
+  if(!x)return;
 
-      <p><strong>Customer:</strong> ${safe(x.customer)}</p>
+  document.getElementById("detailsContent").innerHTML=`
 
-      <p><strong>Email:</strong> ${safe(x.email || "Not provided")}</p>
-
-      <p><strong>Order ID:</strong> ${safe(x.orderId || "Not provided")}</p>
-
-      <p><strong>Customer Type:</strong> ${safe(x.customerType)}</p>
-
-      <hr>
-
-      <p><strong>Complaint Category:</strong> ${safe(x.category)}</p>
-
-      <p><strong>Complaint Description:</strong><br>
-      ${safe(x.message)}</p>
-
-      <p><strong>Priority:</strong> ${safe(x.priority)}</p>
-
-      <p><strong>Sentiment:</strong> ${safe(x.sentiment || "Neutral")}</p>
-
-      <p><strong>Department:</strong> ${safe(x.department)}</p>
-
-      <hr>
-
-      <p><strong>AI Suggested Solution:</strong><br>
-      ${safe(x.suggested_solution || "Not available")}</p>
-
-      <p><strong>AI Customer Reply:</strong><br>
-      ${safe(x.customerReply || "Not available")}</p>
-
-      <p><strong>Summary:</strong><br>
-      ${safe(x.summary || "Not available")}</p>
-
-      <p><strong>Status:</strong> ${safe(x.status)}</p>
-
+    <div class="detail-item">
+      <strong>Customer:</strong> ${safe(x.customer)}
     </div>
+
+    <div class="detail-item">
+      <strong>Email:</strong> ${safe(x.email||"Not provided")}
+    </div>
+
+    <div class="detail-item">
+      <strong>Order ID:</strong> ${safe(x.orderId||"Not provided")}
+    </div>
+
+    <div class="detail-item">
+      <strong>Previous Purchases:</strong> ${safe(x.purchaseCount??"Not provided")}
+    </div>
+
+    <div class="detail-item">
+      <strong>Customer Type:</strong> ${safe(x.customerType||"Regular")}
+    </div>
+
+    <div class="detail-item">
+      <strong>Category:</strong> ${safe(x.category)}
+    </div>
+
+    <div class="detail-item">
+      <strong>Complaint Description:</strong><br>
+      ${safe(x.message||"Not available")}
+    </div>
+
+    <div class="detail-item">
+      <strong>Priority:</strong> ${safe(x.priority)}
+    </div>
+
+    <div class="detail-item">
+      <strong>Sentiment:</strong> ${safe(x.sentiment||"Neutral")}
+    </div>
+
+    <div class="detail-item">
+      <strong>Department:</strong> ${safe(x.department)}
+    </div>
+
+    <div class="detail-item">
+      <strong>Assigned Employee:</strong> ${safe(x.employee||"Unassigned")}
+    </div>
+
+    <div class="detail-item">
+      <strong>Suggested Solution:</strong><br>
+      ${safe(x.suggested_solution||"Not available")}
+    </div>
+
+    <div class="detail-item">
+      <strong>Customer Reply:</strong><br>
+      ${safe(x.customerReply||"Not available")}
+    </div>
+
+    <div class="detail-item">
+      <strong>Summary:</strong><br>
+      ${safe(x.summary||"Not available")}
+    </div>
+
+    <div class="detail-item">
+      <strong>Status:</strong> ${safe(x.status)}
+    </div>
+
   `;
 
-  const modal = document.getElementById("detailsModal");
-  modal.style.display = "flex";
-  modal.classList.remove("hidden");
+  document.getElementById("detailsModal").style.display="flex";
 }
 
 function closeDetails(){
-  const modal = document.getElementById("detailsModal");
-  modal.style.display = "none";
-  modal.classList.add("hidden");
+
+  document.getElementById("detailsModal").style.display="none";
+
+}
+
+function assignEmployee(i,employee){
+
+  if(!complaints[i])return;
+
+  complaints[i].employee=employee;
+
+  save();
+
+  renderDashboard();
 }
 
 function resolveComplaint(i){
+
+  if(!complaints[i])return;
+
   complaints[i].status="Resolved";
+
   save();
+
   renderDashboard();
 }
 
 function clearRecords(){
+
   if(confirm("Clear all demo records?")){
+
     complaints=[];
+
     save();
+
     renderDashboard();
+
   }
 }
 
+document.getElementById("detailsModal").addEventListener("click",e=>{
+
+  if(e.target.id==="detailsModal")closeDetails();
+
+});
+
 document.getElementById("complaintForm").addEventListener("submit",async e=>{
+
   e.preventDefault();
 
   const btn=document.getElementById("submitBtn");
+
   const result=document.getElementById("result");
 
   const complaint={
-    customer:document.getElementById("customer").value,
-    email:document.getElementById("email").value,
-    orderId:document.getElementById("orderId").value,
+
+    customer:document.getElementById("customer").value.trim(),
+
+    email:document.getElementById("email").value.trim(),
+
+    orderId:document.getElementById("orderId").value.trim(),
+
     purchaseCount:Number(document.getElementById("purchaseCount").value),
+
     category:document.getElementById("category").value,
-    message:document.getElementById("message").value
+
+    message:document.getElementById("message").value.trim()
+
   };
 
   btn.disabled=true;
+
   btn.textContent="Analyzing...";
+
   result.style.display="block";
+
   result.textContent="SmartCare AI is analyzing your complaint...";
 
   try{
+
     const response=await fetch(WEBHOOK_URL,{
+
       method:"POST",
+
       headers:{"Content-Type":"text/plain"},
+
       body:JSON.stringify(complaint)
+
     });
 
     if(!response.ok)throw new Error("Server error: "+response.status);
 
     const data=await response.json();
+
     let analysis=data.analysis??data;
 
     if(typeof analysis==="string"){
-      try{analysis=JSON.parse(analysis)}catch{}
+
+      try{
+
+        analysis=JSON.parse(analysis.replace(/```json|```/g,"").trim());
+
+      }catch{}
+
     }
 
     const record={
-  ...complaint,
-  customer:analysis.customer||complaint.customer,
-  email:analysis.email||complaint.email,
-  priority:analysis.priority||"Medium",
-  department:analysis.department||"Customer Support",
-  category:analysis.category||complaint.category,
-  sentiment:analysis.sentiment||"Neutral",
-  suggested_solution:analysis.suggested_solution||"",
-  customerReply:analysis.customerReply||"",
-  summary:analysis.summary||complaint.message,
-  customerType:analysis.customerType||(complaint.purchaseCount>=3?"Loyal":"Regular"),
-  status:"Pending",
-  date:new Date().toISOString()
-};
+
+      ...complaint,
+
+      customer:analysis.customer||complaint.customer,
+
+      email:analysis.email||complaint.email,
+
+      priority:analysis.priority||"Medium",
+
+      department:analysis.department||"Customer Support",
+
+      category:analysis.category||complaint.category,
+
+      sentiment:analysis.sentiment||"Neutral",
+
+      suggested_solution:analysis.suggested_solution||"",
+
+      customerReply:analysis.customerReply||analysis.customer_reply||"",
+
+      summary:analysis.summary||complaint.message,
+
+      customerType:analysis.customerType||(complaint.purchaseCount>=3?"Loyal":"Regular"),
+
+      employee:"",
+
+      status:"Pending",
+
+      date:new Date().toISOString()
+
+    };
 
     complaints.unshift(record);
+
     save();
+
     renderDashboard();
 
     result.textContent=
+
       "Complaint analyzed successfully!\n\n"+
+
       "Customer Type: "+record.customerType+"\n"+
+
       "Category: "+record.category+"\n"+
+
       "Priority: "+record.priority+"\n"+
+
       "Department: "+record.department+"\n"+
-      "Suggested solution: "+(analysis.suggested_solution||"Review the complaint")+"\n"+
-      "Customer Reply: "+(analysis.customerReply||"Your complaint has been received and is being reviewed.")+"\n"+
-      "Summary: "+record.summary+"\n\nYour complaint has been recorded.";
+
+      "Sentiment: "+record.sentiment+"\n"+
+
+      "Suggested Solution: "+(record.suggested_solution||"Review the complaint")+"\n"+
+
+      "Customer Reply: "+(record.customerReply||"Your complaint has been received and is being reviewed.")+"\n"+
+
+      "Summary: "+record.summary+"\n\n"+
+
+      "Your complaint has been recorded.";
+
+    document.getElementById("complaintForm").reset();
+
+    document.getElementById("purchaseCount").value=0;
 
   }catch(err){
+
     result.textContent="Unable to analyze the complaint. Please try again.\n"+err.message;
+
   }finally{
+
     btn.disabled=false;
+
     btn.textContent="Submit Complaint";
+
   }
+
 });
 
 window.addEventListener("resize",()=>{
+
   if(!document.getElementById("adminPage").classList.contains("hidden")){
+
     drawPriorityChart();
+
   }
+
 });
 
 renderDashboard();
+
 </script>
+
 </body>
 </html>
