@@ -140,6 +140,10 @@ h1{font-size:24px}
 
 <div class="panel">
   <h2>Complaint Records</h2>
+ <p class="muted" id="filterCount">Showing 0 complaints</p> 
+  <button onclick="resetFilters()" style="background:#64748b;margin-top:0">
+  Reset Filters
+</button>
 
   <div style="margin:15px 0">
 
@@ -165,6 +169,15 @@ h1{font-size:24px}
       <option value="Medium">Medium Priority</option>
       <option value="Low">Low Priority</option>
     </select>
+    <select id="sentimentFilter" onchange="searchComplaints()"
+  style="width:100%;padding:12px;margin-bottom:12px;border:1px solid #ddd;border-radius:8px">
+
+  <option value="All">All Sentiments</option>
+  <option value="Positive">Positive Sentiment</option>
+  <option value="Neutral">Neutral Sentiment</option>
+  <option value="Negative">Negative Sentiment</option>
+
+</select>
 
   </div>
 
@@ -223,24 +236,54 @@ function safe(value){
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[c]));
 }
+
 function searchComplaints(){
-  const query=document.getElementById("complaintSearch").value.toLowerCase();
-  const status=document.getElementById("statusFilter").value;
-  const priority=document.getElementById("priorityFilter").value;
+  const query = document.getElementById("complaintSearch").value.toLowerCase();
+  const status = document.getElementById("statusFilter").value;
+  const priority = document.getElementById("priorityFilter").value;
+  const sentiment = document.getElementById("sentimentFilter").value;
 
-  document.querySelectorAll("#records tr").forEach(row=>{
-    const text=row.textContent.toLowerCase();
+  const rows = document.querySelectorAll("#records tr");
 
-    const matchesSearch=text.includes(query);
-    const matchesStatus=status==="All" || text.includes(status.toLowerCase());
+  rows.forEach(row => {
+    const index = Number(row.dataset.index);
+    const complaint = complaints[index];
 
-    const priorityCell=row.cells[3].textContent.trim().toLowerCase();
-    const matchesPriority=priority==="All" ||
-      priorityCell.startsWith(priority.toLowerCase());
+    if (!complaint) return;
 
-    row.style.display=matchesSearch && matchesStatus && matchesPriority ? "" : "none";
+    const matchesSearch = row.textContent.toLowerCase().includes(query);
+
+    const matchesStatus =
+      status === "All" || complaint.status === status;
+
+    const matchesPriority =
+      priority === "All" ||
+      String(complaint.priority).toLowerCase().startsWith(priority.toLowerCase());
+
+    const matchesSentiment =
+      sentiment === "All" ||
+      (complaint.sentiment || "Neutral") === sentiment;
+
+    row.style.display =
+      matchesSearch && matchesStatus &&
+      matchesPriority && matchesSentiment ? "" : "none";
   });
+  const visibleCount = [...rows].filter(
+  row => row.style.display !== "none"
+).length;
+
+document.getElementById("filterCount").textContent =
+  `Showing ${visibleCount} of ${complaints.length} complaints`;
 }
+function resetFilters(){
+  document.getElementById("complaintSearch").value="";
+  document.getElementById("statusFilter").value="All";
+  document.getElementById("priorityFilter").value="All";
+  document.getElementById("sentimentFilter").value="All";
+
+  searchComplaints();
+}  
+
 function renderDashboard(){
   document.getElementById("total").textContent=complaints.length;
   document.getElementById("highCount").textContent=complaints.filter(x=>String(x.priority).toLowerCase().startsWith("high")).length;
@@ -256,7 +299,7 @@ function renderDashboard(){
   document.getElementById("empty").style.display=complaints.length?"none":"block";
 
   document.getElementById("records").innerHTML=complaints.map((x,i)=>`
-    <tr>
+    <tr data-index="${i}">
       <td>${safe(x.customer)}</td>
       <td>${x.date ? new Date(x.date).toLocaleDateString() : "N/A"}</td>
       <td>${safe(x.category)}</td>
@@ -275,6 +318,7 @@ function renderDashboard(){
   `).join("");
 
   drawPriorityChart();
+  searchComplaints();
 }
 function drawPriorityChart(){
   const canvas=document.getElementById("priorityChart");
