@@ -1,18 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SmartCare AI - Intelligent Support</title>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#EAF1F7;color:#24364B}
 header{background:linear-gradient(120deg,#142B49,#087E8B);color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 18px #10274625}
 .logo{font-size:25px;font-weight:800}
 .logo span{color:#F0A44B}
-nav{display:flex;gap:10px;flex-wrap:wrap}
+nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 button{background:#087E8B;color:white;border:0;border-radius:9px;padding:11px 16px;font-size:13px;font-weight:700;cursor:pointer;margin:3px}
 button:hover{background:#066875}
 button:disabled{opacity:.6;cursor:not-allowed}
@@ -70,6 +68,12 @@ footer{text-align:center;color:#8491a3;padding:28px;font-size:13px}
 .warning-item{padding:13px;margin:10px 0;border-radius:9px;background:#fff5f4;border-left:4px solid #D94B55;font-size:13px;line-height:1.6}
 .warning-medium{background:#fff9e9;border-left-color:#E99A32}
 .warning-info{background:#f0faf8;border-left-color:#087E8B}
+.auth-panel{max-width:480px;margin:45px auto}
+.auth-panel h1{text-align:center}
+.auth-note{background:#fff8e8;border-left:4px solid #F0A44B;padding:13px;border-radius:8px;font-size:13px;line-height:1.6;margin-top:15px}
+.user-management{background:#f7f9fc;border:1px solid #e4ebf3;padding:20px;border-radius:12px;margin-top:20px}
+.user-management form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.user-management form button{grid-column:1/-1}
 @media(max-width:700px){
 .stats{grid-template-columns:repeat(2,1fr)}
 header{align-items:flex-start;gap:15px;flex-direction:column}
@@ -80,64 +84,69 @@ h1{font-size:24px}
 }
 @media(max-width:420px){
 .stats{grid-template-columns:1fr}
+.user-management form{grid-template-columns:1fr}
 }
 </style>
 </head>
-
 <body>
 
 <header>
   <div class="logo">SmartCare <span>AI</span></div>
   <nav>
     <button class="active" id="customerTab" onclick="showPage('customer')">Customer</button>
-    <button id="adminTab" onclick="showPage('admin')">Admin Dashboard</button>
+    <button id="adminTab" onclick="showPage('admin')" class="hidden">Admin Dashboard</button>
+    <button id="staffLoginTab" onclick="showPage('admin')">Staff Login</button>
   </nav>
 </header>
 
 <main>
-
 <section id="customerPage" class="panel">
   <h1>How can we help you?</h1>
   <p class="muted">Submit your complaint and our AI assistant will analyze it and suggest the next steps.</p>
-
   <form id="complaintForm">
     <label>Your Name</label>
     <input id="customer" required placeholder="Enter your name">
-
     <label>Email Address</label>
     <input id="email" type="email" placeholder="Enter your email">
-
     <label>Order ID</label>
     <input id="orderId" placeholder="Enter your order ID">
-
     <label>Previous Purchases</label>
     <input id="purchaseCount" type="number" min="0" value="0">
-
     <label>Complaint Type</label>
     <select id="category">
-      <option>General Complaint</option>
-      <option>Damaged Product</option>
-      <option>Late Delivery</option>
-      <option>Refund Request</option>
-      <option>Payment Issue</option>
-      <option>Other</option>
+      <option>General Complaint</option><option>Damaged Product</option>
+      <option>Late Delivery</option><option>Refund Request</option>
+      <option>Payment Issue</option><option>Other</option>
     </select>
-
     <label>Describe Your Complaint</label>
     <textarea id="message" required placeholder="Explain what happened..."></textarea>
-
     <button id="submitBtn" type="submit">Submit Complaint</button>
   </form>
-
   <div id="result" class="result"></div>
 </section>
 
-<section id="adminPage" class="hidden">
+<section id="loginPage" class="panel auth-panel hidden">
+  <h1>Staff Login</h1>
+  <p class="muted">Sign in to access the SmartCare AI management system.</p>
+  <form id="loginForm">
+    <label>Email Address</label>
+    <input id="loginEmail" type="email" required placeholder="Enter your email">
+    <label>Password</label>
+    <input id="loginPassword" type="password" required placeholder="Enter your password">
+    <button type="submit" style="width:100%;margin-top:20px">Login</button>
+  </form>
+  <div id="loginError" class="auth-note hidden"></div>
+  <div class="auth-note">
+    <strong>Demo Admin</strong><br>admin@smartcare.ai<br>Password: Admin123!
+    <hr>
+    <strong>Demo Employee</strong><br>employee@smartcare.ai<br>Password: Employee123!
+  </div>
+</section>
 
+<section id="adminPage" class="hidden">
   <div class="panel">
     <h1>Admin Dashboard</h1>
-    <p class="muted">Monitor and manage customer complaints analyzed by SmartCare AI.</p>
-
+    <p class="muted" id="welcomeMessage">Monitor and manage customer complaints analyzed by SmartCare AI.</p>
     <div class="stats">
       <div class="stat">Total Complaints<strong id="total">0</strong></div>
       <div class="stat">High Priority<strong id="highCount">0</strong></div>
@@ -154,124 +163,63 @@ h1{font-size:24px}
   <div class="panel">
     <h2>Complaint Analytics</h2>
     <p class="muted">Overview of complaint priorities</p>
-    <div class="chart-area">
-      <canvas id="priorityChart"></canvas>
-    </div>
+    <div class="chart-area"><canvas id="priorityChart"></canvas></div>
   </div>
 
   <div class="panel">
     <h2>Business Intelligence</h2>
     <p class="muted">Understand complaint patterns, identify recurring issues and support management decisions.</p>
-
     <div class="stats">
       <div class="stat">Most Common Category<strong id="topCategory" style="font-size:19px">N/A</strong></div>
       <div class="stat">Most Affected Department<strong id="topDepartment" style="font-size:19px">N/A</strong></div>
       <div class="stat">Negative Complaints<strong id="biNegative">0</strong></div>
     </div>
-
     <div class="bi-grid">
-      <div class="bi-card">
-        <h3>Root Cause Analysis</h3>
-        <p class="muted">Most frequently reported complaint categories.</p>
-        <div id="categoryAnalysis"></div>
-      </div>
-
-      <div class="bi-card">
-        <h3>Department Performance</h3>
-        <p class="muted">Complaint distribution by department.</p>
-        <div id="departmentAnalysis"></div>
-      </div>
-
-      <div class="bi-card">
-        <h3>Complaint Trends</h3>
-        <p class="muted">Complaints recorded during the last seven days.</p>
-        <div id="trendAnalysis"></div>
-      </div>
-
-      <div class="bi-card">
-        <h3>Management Recommendations</h3>
-        <p class="muted">Suggestions based on the available complaint records.</p>
-        <div id="recommendations"></div>
-      </div>
+      <div class="bi-card"><h3>Root Cause Analysis</h3><p class="muted">Most frequently reported complaint categories.</p><div id="categoryAnalysis"></div></div>
+      <div class="bi-card"><h3>Department Performance</h3><p class="muted">Complaint distribution by department.</p><div id="departmentAnalysis"></div></div>
+      <div class="bi-card"><h3>Complaint Trends</h3><p class="muted">Complaints recorded during the last seven days.</p><div id="trendAnalysis"></div></div>
+      <div class="bi-card"><h3>Management Recommendations</h3><p class="muted">Suggestions based on the available complaint records.</p><div id="recommendations"></div></div>
     </div>
   </div>
 
-  <!-- PREDICTIVE ANALYTICS -->
   <div class="panel">
     <h2>Predictive Analytics & Early Warning System</h2>
-    <p class="muted">
-      Assess customer risk indicators, identify complaints requiring attention and generate early warnings.
-    </p>
-
+    <p class="muted">Assess customer risk indicators, identify complaints requiring attention and generate early warnings.</p>
     <div class="stats">
-      <div class="stat">
-        High Risk Customers
-        <strong id="highRiskCount">0</strong>
-      </div>
-      <div class="stat">
-        Medium Risk Customers
-        <strong id="mediumRiskCount">0</strong>
-      </div>
-      <div class="stat">
-        Low Risk Customers
-        <strong id="lowRiskCount">0</strong>
-      </div>
+      <div class="stat">High Risk Customers<strong id="highRiskCount">0</strong></div>
+      <div class="stat">Medium Risk Customers<strong id="mediumRiskCount">0</strong></div>
+      <div class="stat">Low Risk Customers<strong id="lowRiskCount">0</strong></div>
     </div>
-
     <div class="bi-grid">
-      <div class="bi-card">
-        <h3>Customer Risk Overview</h3>
-        <div id="riskOverview"></div>
-      </div>
-
-      <div class="bi-card">
-        <h3>Early Warning Alerts</h3>
-        <div id="earlyWarnings"></div>
-      </div>
+      <div class="bi-card"><h3>Customer Risk Overview</h3><div id="riskOverview"></div></div>
+      <div class="bi-card"><h3>Early Warning Alerts</h3><div id="earlyWarnings"></div></div>
     </div>
-
     <div class="bi-card" style="margin-top:18px">
       <h3>Customer Risk Assessment</h3>
       <p class="muted">Risk scores are heuristic demo indicators based on recorded complaints.</p>
-
       <div class="table-wrap">
         <table style="min-width:650px">
-          <thead>
-            <tr>
-              <th>Customer</th>
-              <th>Risk Score</th>
-              <th>Risk Level</th>
-              <th>Reason</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Customer</th><th>Risk Score</th><th>Risk Level</th><th>Reason</th></tr></thead>
           <tbody id="riskRecords"></tbody>
         </table>
       </div>
-
-      <div id="riskEmpty" class="empty" style="display:none">
-        No customer risk data available yet.
-      </div>
+      <div id="riskEmpty" class="empty" style="display:none">No customer risk data available yet.</div>
     </div>
   </div>
 
-  <!-- AI DECISION ASSISTANT -->
   <div class="panel">
     <h2>AI Decision Assistant</h2>
     <p class="muted">Ask questions about complaint records to support management decisions.</p>
-
     <div class="assistant-box">
       <label for="managementQuestion">Ask a management question</label>
       <input id="managementQuestion" placeholder="Example: What is the most common complaint?">
-
       <button onclick="askAssistant()">Ask Assistant</button>
-
       <div class="quick-questions">
         <button onclick="quickAsk('What is the most common complaint?')">Most common complaint?</button>
         <button onclick="quickAsk('How many high priority complaints are pending?')">Pending high priority?</button>
         <button onclick="quickAsk('Which department has the most complaints?')">Most affected department?</button>
         <button onclick="quickAsk('What should management improve?')">Management recommendations?</button>
       </div>
-
       <div id="assistantAnswer" class="assistant-answer"></div>
     </div>
   </div>
@@ -279,63 +227,45 @@ h1{font-size:24px}
   <div class="panel">
     <h2>Complaint Records</h2>
     <p class="muted" id="filterCount">Showing 0 of 0 complaints</p>
-
     <button onclick="resetFilters()" style="background:#64748b">Reset Filters</button>
-
     <div class="filter-area">
       <input type="text" id="complaintSearch" placeholder="Search complaints..." oninput="searchComplaints()">
-
-      <select id="statusFilter" onchange="searchComplaints()">
-        <option value="All">All Statuses</option>
-        <option value="Pending">Pending</option>
-        <option value="Resolved">Resolved</option>
-      </select>
-
-      <select id="priorityFilter" onchange="searchComplaints()">
-        <option value="All">All Priorities</option>
-        <option value="High">High Priority</option>
-        <option value="Medium">Medium Priority</option>
-        <option value="Low">Low Priority</option>
-      </select>
-
-      <select id="sentimentFilter" onchange="searchComplaints()">
-        <option value="All">All Sentiments</option>
-        <option value="Positive">Positive Sentiment</option>
-        <option value="Neutral">Neutral Sentiment</option>
-        <option value="Negative">Negative Sentiment</option>
-      </select>
+      <select id="statusFilter" onchange="searchComplaints()"><option value="All">All Statuses</option><option value="Pending">Pending</option><option value="Resolved">Resolved</option></select>
+      <select id="priorityFilter" onchange="searchComplaints()"><option value="All">All Priorities</option><option value="High">High Priority</option><option value="Medium">Medium Priority</option><option value="Low">Low Priority</option></select>
+      <select id="sentimentFilter" onchange="searchComplaints()"><option value="All">All Sentiments</option><option value="Positive">Positive Sentiment</option><option value="Neutral">Neutral Sentiment</option><option value="Negative">Negative Sentiment</option></select>
     </div>
-
     <div class="table-wrap">
       <table>
-        <thead>
-          <tr>
-            <th>Customer</th>
-            <th>Date</th>
-            <th>Category</th>
-            <th>Priority</th>
-            <th>Department</th>
-            <th>Assigned Employee</th>
-            <th>Sentiment</th>
-            <th>Suggested Solution</th>
-            <th>Customer Reply</th>
-            <th>Complaint Summary</th>
-            <th>Status</th>
-            <th>Action</th>
-          </tr>
-        </thead>
+        <thead><tr><th>Customer</th><th>Date</th><th>Category</th><th>Priority</th><th>Department</th><th>Assigned Employee</th><th>Sentiment</th><th>Suggested Solution</th><th>Customer Reply</th><th>Complaint Summary</th><th>Status</th><th>Action</th></tr></thead>
         <tbody id="records"></tbody>
       </table>
-
       <div id="empty" class="empty">No complaints have been submitted yet.</div>
       <div id="noResults" class="empty" style="display:none">No matching complaints found.</div>
     </div>
-
-    <button onclick="clearRecords()" style="background:#64748b;margin-top:20px">
-      Clear Demo Records
-    </button>
+    <button id="clearRecordsButton" onclick="clearRecords()" style="background:#64748b;margin-top:20px">Clear Demo Records</button>
   </div>
 
+  <div class="panel hidden" id="userManagementPanel">
+    <h2>Security & User Management</h2>
+    <p class="muted">Create staff accounts and manage access roles.</p>
+    <div class="user-management">
+      <h3>Add New Staff User</h3>
+      <form id="addUserForm">
+        <input id="newUserName" required placeholder="Employee name">
+        <input id="newUserEmail" type="email" required placeholder="Email address">
+        <input id="newUserPassword" type="password" minlength="6" required placeholder="Password (min. 6 characters)">
+        <select id="newUserRole"><option value="Employee">Employee</option><option value="Admin">Admin</option></select>
+        <button type="submit">Add User</button>
+      </form>
+    </div>
+    <h3 style="margin-top:25px">Registered Staff</h3>
+    <div class="table-wrap">
+      <table style="min-width:600px">
+        <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Action</th></tr></thead>
+        <tbody id="usersTable"></tbody>
+      </table>
+    </div>
+  </div>
 </section>
 </main>
 
@@ -346,67 +276,198 @@ h1{font-size:24px}
     <button onclick="closeDetails()" style="background:#64748b">Close</button>
   </div>
 </div>
-
 <footer>SmartCare AI · Intelligent Customer Support Automation · Demo Project</footer>
-
 <script>
 const WEBHOOK_URL="https://lfbpel.app.n8n.cloud/webhook/smartcare";
+
 let complaints=[];
+let currentUser=null;
 
 try{
   complaints=JSON.parse(localStorage.getItem("smartcare_complaints")||"[]");
   if(!Array.isArray(complaints))complaints=[];
-}catch{
-  complaints=[];
-}
+}catch{complaints=[];}
+
+const defaultUsers=[
+  {name:"System Administrator",email:"admin@smartcare.ai",password:"Admin123!",role:"Admin"},
+  {name:"Support Employee",email:"employee@smartcare.ai",password:"Employee123!",role:"Employee"}
+];
+
+let users=[];
+try{
+  users=JSON.parse(localStorage.getItem("smartcare_users")||"null");
+  if(!Array.isArray(users)||!users.length)users=defaultUsers;
+}catch{users=defaultUsers;}
 
 function save(){
   localStorage.setItem("smartcare_complaints",JSON.stringify(complaints));
 }
 
+function saveUsers(){
+  localStorage.setItem("smartcare_users",JSON.stringify(users));
+}
+
+saveUsers();
+
 function safe(value){
   return String(value??"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[c]));
 }
+
+/* AUTHENTICATION */
 
 function showPage(page){
   document.getElementById("customerPage").classList.toggle("hidden",page!=="customer");
   document.getElementById("adminPage").classList.toggle("hidden",page!=="admin");
+  document.getElementById("loginPage").classList.add("hidden");
+
   document.getElementById("customerTab").classList.toggle("active",page==="customer");
   document.getElementById("adminTab").classList.toggle("active",page==="admin");
-  renderDashboard();
+
+  if(page==="admin"){
+    if(!currentUser){
+      document.getElementById("adminPage").classList.add("hidden");
+      document.getElementById("loginPage").classList.remove("hidden");
+      document.getElementById("adminTab").classList.remove("active");
+      return;
+    }
+    renderDashboard();
+    renderUserManagement();
+  }
 }
+
+document.getElementById("loginForm").addEventListener("submit",e=>{
+  e.preventDefault();
+
+  const email=document.getElementById("loginEmail").value.trim().toLowerCase();
+  const password=document.getElementById("loginPassword").value;
+
+  const user=users.find(x=>
+    x.email.toLowerCase()===email&&x.password===password
+  );
+
+  if(!user){
+    const error=document.getElementById("loginError");
+    error.textContent="Invalid email or password. Please try again.";
+    error.classList.remove("hidden");
+    return;
+  }
+
+  currentUser=user;
+  document.getElementById("loginError").classList.add("hidden");
+  document.getElementById("loginForm").reset();
+
+  document.getElementById("adminTab").classList.remove("hidden");
+  document.getElementById("staffLoginTab").textContent="Logout";
+  document.getElementById("staffLoginTab").onclick=logoutUser;
+
+  document.getElementById("welcomeMessage").textContent=
+    "Welcome, "+user.name+" · Role: "+user.role+
+    " · Monitor and manage customer complaints.";
+
+  document.getElementById("userManagementPanel").classList.toggle(
+    "hidden",user.role!=="Admin"
+  );
+
+  document.getElementById("clearRecordsButton").classList.toggle(
+    "hidden",user.role!=="Admin"
+  );
+
+  showPage("admin");
+});
+
+function logoutUser(){
+  currentUser=null;
+
+  document.getElementById("adminPage").classList.add("hidden");
+  document.getElementById("loginPage").classList.add("hidden");
+  document.getElementById("adminTab").classList.add("hidden");
+
+  document.getElementById("staffLoginTab").textContent="Staff Login";
+  document.getElementById("staffLoginTab").onclick=()=>showPage("admin");
+
+  document.getElementById("welcomeMessage").textContent=
+    "Monitor and manage customer complaints analyzed by SmartCare AI.";
+
+  showPage("customer");
+}
+
+/* USER MANAGEMENT */
+
+function renderUserManagement(){
+  if(!currentUser||currentUser.role!=="Admin")return;
+
+  document.getElementById("usersTable").innerHTML=users.map((user,index)=>`
+    <tr>
+      <td>${safe(user.name)}</td>
+      <td>${safe(user.email)}</td>
+      <td><span class="tag">${safe(user.role)}</span></td>
+      <td>
+        ${user.email==="admin@smartcare.ai"?"Default Account":
+        `<button onclick="deleteUser(${index})" style="background:#b42318">Delete</button>`}
+      </td>
+    </tr>
+  `).join("");
+}
+
+document.getElementById("addUserForm").addEventListener("submit",e=>{
+  e.preventDefault();
+
+  if(!currentUser||currentUser.role!=="Admin")return;
+
+  const name=document.getElementById("newUserName").value.trim();
+  const email=document.getElementById("newUserEmail").value.trim().toLowerCase();
+  const password=document.getElementById("newUserPassword").value;
+  const role=document.getElementById("newUserRole").value;
+
+  if(users.some(x=>x.email.toLowerCase()===email)){
+    alert("This email address already exists.");
+    return;
+  }
+
+  users.push({name,email,password,role});
+  saveUsers();
+  renderUserManagement();
+  e.target.reset();
+  alert("Staff account created successfully.");
+});
+
+function deleteUser(index){
+  if(!currentUser||currentUser.role!=="Admin")return;
+  if(!users[index])return;
+
+  if(users[index].email==="admin@smartcare.ai"){
+    alert("The default administrator account cannot be deleted.");
+    return;
+  }
+
+  if(confirm("Delete this staff account?")){
+    users.splice(index,1);
+    saveUsers();
+    renderUserManagement();
+  }
+}
+
+/* ANALYTICS */
 
 function countBy(field){
   const counts={};
-
   complaints.forEach(x=>{
     const value=String(x[field]||"Not specified").trim()||"Not specified";
     counts[value]=(counts[value]||0)+1;
   });
-
   return Object.entries(counts).sort((a,b)=>b[1]-a[1]);
 }
 
 function makeBars(items){
   if(!items.length)return '<p class="muted">No data available yet.</p>';
-
   const max=Math.max(1,...items.map(x=>x[1]));
 
   return items.slice(0,6).map(([name,count])=>`
     <div class="bar-row">
-      <div class="bar-label">
-        <span>${safe(name)}</span>
-        <strong>${count}</strong>
-      </div>
-      <div class="bar-track">
-        <div class="bar-fill" style="width:${count/max*100}%"></div>
-      </div>
+      <div class="bar-label"><span>${safe(name)}</span><strong>${count}</strong></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${count/max*100}%"></div></div>
     </div>
   `).join("");
 }
@@ -417,7 +478,6 @@ function renderBusinessIntelligence(){
 
   document.getElementById("topCategory").textContent=categories[0]?.[0]||"N/A";
   document.getElementById("topDepartment").textContent=departments[0]?.[0]||"N/A";
-
   document.getElementById("biNegative").textContent=
     complaints.filter(x=>x.sentiment==="Negative").length;
 
@@ -425,58 +485,30 @@ function renderBusinessIntelligence(){
   document.getElementById("departmentAnalysis").innerHTML=makeBars(departments);
 
   const days=[];
-
   for(let i=6;i>=0;i--){
     const date=new Date();
     date.setHours(0,0,0,0);
     date.setDate(date.getDate()-i);
-
     const key=date.toDateString();
-
-    const count=complaints.filter(
-      x=>x.date&&new Date(x.date).toDateString()===key
-    ).length;
-
+    const count=complaints.filter(x=>x.date&&new Date(x.date).toDateString()===key).length;
     days.push([date.toLocaleDateString(undefined,{weekday:"short"}),count]);
   }
-
   document.getElementById("trendAnalysis").innerHTML=makeBars(days);
 
-  const high=complaints.filter(
-    x=>String(x.priority||"").toLowerCase().startsWith("high")
-  ).length;
-
+  const high=complaints.filter(x=>String(x.priority||"").toLowerCase().startsWith("high")).length;
   const pending=complaints.filter(x=>x.status==="Pending").length;
   const negative=complaints.filter(x=>x.sentiment==="Negative").length;
-
   const recommendations=[];
 
   if(!complaints.length){
     recommendations.push("Submit complaints to generate business insights and management recommendations.");
   }else{
-    if(high>0)recommendations.push(
-      `${high} high-priority complaints were identified. Management should review these cases first.`
-    );
-
-    if(pending>0)recommendations.push(
-      `${pending} complaints are still pending. Review workload and assign responsible employees.`
-    );
-
-    if(negative>0)recommendations.push(
-      `${negative} complaints have negative sentiment. Improve customer communication and follow-up.`
-    );
-
-    if(categories[0])recommendations.push(
-      `The most frequent category is "${categories[0][0]}". Investigate recurring issues in this area.`
-    );
-
-    if(departments[0])recommendations.push(
-      `"${departments[0][0]}" has the highest number of recorded complaints. Review its workload and processes.`
-    );
-
-    if(!recommendations.length){
-      recommendations.push("Continue monitoring complaint trends and customer feedback.");
-    }
+    if(high)recommendations.push(`${high} high-priority complaints were identified. Management should review these cases first.`);
+    if(pending)recommendations.push(`${pending} complaints are still pending. Review workload and assign responsible employees.`);
+    if(negative)recommendations.push(`${negative} complaints have negative sentiment. Improve customer communication and follow-up.`);
+    if(categories[0])recommendations.push(`The most frequent category is "${categories[0][0]}". Investigate recurring issues in this area.`);
+    if(departments[0])recommendations.push(`"${departments[0][0]}" has the highest number of recorded complaints. Review its workload and processes.`);
+    if(!recommendations.length)recommendations.push("Continue monitoring complaint trends and customer feedback.");
   }
 
   document.getElementById("recommendations").innerHTML=
@@ -485,66 +517,34 @@ function renderBusinessIntelligence(){
 
 /* PREDICTIVE ANALYTICS */
 
-function getCustomerKey(complaint){
-  const email=String(complaint.email||"").trim().toLowerCase();
-
-  if(email)return "email:"+email;
-
-  return "name:"+String(complaint.customer||"Unknown")
-    .trim().toLowerCase();
+function getCustomerKey(x){
+  const email=String(x.email||"").trim().toLowerCase();
+  return email?"email:"+email:"name:"+String(x.customer||"Unknown").trim().toLowerCase();
 }
 
-function assessCustomerRisk(customerComplaints){
+function assessCustomerRisk(items){
   let score=0;
   const reasons=[];
 
-  const hasHigh=customerComplaints.some(
-    x=>String(x.priority||"").toLowerCase().startsWith("high")
-  );
-
-  const hasNegative=customerComplaints.some(
-    x=>String(x.sentiment||"").toLowerCase()==="negative"
-  );
-
-  const hasPending=customerComplaints.some(
-    x=>String(x.status||"Pending").toLowerCase()==="pending"
-  );
-
-  const repeated=customerComplaints.length>1;
-
-  if(hasHigh){
-    score+=35;
-    reasons.push("High-priority complaint");
+  if(items.some(x=>String(x.priority||"").toLowerCase().startsWith("high"))){
+    score+=35;reasons.push("High-priority complaint");
   }
-
-  if(hasNegative){
-    score+=30;
-    reasons.push("Negative customer sentiment");
+  if(items.some(x=>String(x.sentiment||"").toLowerCase()==="negative")){
+    score+=30;reasons.push("Negative customer sentiment");
   }
-
-  if(hasPending){
-    score+=20;
-    reasons.push("Unresolved complaint");
+  if(items.some(x=>String(x.status||"Pending").toLowerCase()==="pending")){
+    score+=20;reasons.push("Unresolved complaint");
   }
-
-  if(repeated){
-    score+=Math.min(15,(customerComplaints.length-1)*5);
+  if(items.length>1){
+    score+=Math.min(15,(items.length-1)*5);
     reasons.push("Repeated complaints");
   }
 
   score=Math.min(100,score);
-
-  let level="Low";
-
-  if(score>=60){
-    level="High";
-  }else if(score>=30){
-    level="Medium";
-  }
+  const level=score>=60?"High":score>=30?"Medium":"Low";
 
   return {
-    score,
-    level,
+    score,level,
     reasons:reasons.length?reasons.join(", "):"No major risk indicators detected"
   };
 }
@@ -552,31 +552,29 @@ function assessCustomerRisk(customerComplaints){
 function getCustomerRiskData(){
   const grouped={};
 
-  complaints.forEach(complaint=>{
-    const key=getCustomerKey(complaint);
-
-    if(!grouped[key]){
-      grouped[key]={
-        name:complaint.customer||"Unknown",
-        complaints:[]
-      };
-    }
-
-    grouped[key].complaints.push(complaint);
+  complaints.forEach(x=>{
+    const key=getCustomerKey(x);
+    if(!grouped[key])grouped[key]={name:x.customer||"Unknown",complaints:[]};
+    grouped[key].complaints.push(x);
   });
 
-  return Object.values(grouped).map(customer=>{
-    return {
-      name:customer.name,
-      count:customer.complaints.length,
-      ...assessCustomerRisk(customer.complaints)
-    };
-  }).sort((a,b)=>b.score-a.score);
+  return Object.values(grouped).map(x=>({
+    name:x.name,count:x.complaints.length,
+    ...assessCustomerRisk(x.complaints)
+  })).sort((a,b)=>b.score-a.score);
+}
+
+function makeRiskBar(label,count,total,color){
+  const percentage=total?count/total*100:0;
+  return `
+    <div class="bar-row">
+      <div class="bar-label"><span>${label}</span><strong>${count}</strong></div>
+      <div class="bar-track"><div style="height:100%;width:${percentage}%;background:${color};border-radius:20px"></div></div>
+    </div>`;
 }
 
 function renderPredictiveAnalytics(){
   const customers=getCustomerRiskData();
-
   const high=customers.filter(x=>x.level==="High");
   const medium=customers.filter(x=>x.level==="Medium");
   const low=customers.filter(x=>x.level==="Low");
@@ -585,90 +583,52 @@ function renderPredictiveAnalytics(){
   document.getElementById("mediumRiskCount").textContent=medium.length;
   document.getElementById("lowRiskCount").textContent=low.length;
 
-  document.getElementById("riskOverview").innerHTML=`
-    ${makeRiskBar("High Risk",high.length,customers.length,"#D94B55")}
-    ${makeRiskBar("Medium Risk",medium.length,customers.length,"#E99A32")}
-    ${makeRiskBar("Low Risk",low.length,customers.length,"#15966B")}
-    <p class="muted">Total assessed customers: ${customers.length}</p>
-  `;
+  document.getElementById("riskOverview").innerHTML=
+    makeRiskBar("High Risk",high.length,customers.length,"#D94B55")+
+    makeRiskBar("Medium Risk",medium.length,customers.length,"#E99A32")+
+    makeRiskBar("Low Risk",low.length,customers.length,"#15966B")+
+    `<p class="muted">Total assessed customers: ${customers.length}</p>`;
 
   const warnings=[];
-
-  high.forEach(customer=>{
-    warnings.push({
-      level:"high",
-      text:`${customer.name} has a high risk score of ${customer.score}/100. ${customer.reasons}.`
-    });
-  });
+  high.forEach(x=>warnings.push({
+    css:"warning-item",
+    text:`${x.name} has a high risk score of ${x.score}/100. ${x.reasons}.`
+  }));
 
   if(!high.length&&medium.length){
     warnings.push({
-      level:"medium",
+      css:"warning-item warning-medium",
       text:`${medium.length} customer(s) have medium risk indicators. Monitor their complaints and follow-up.`
     });
   }
 
   const pendingHigh=complaints.filter(x=>
-    String(x.priority||"").toLowerCase().startsWith("high")&&
-    String(x.status||"Pending").toLowerCase()==="pending"
+    String(x.priority||"").toLowerCase().startsWith("high")&&x.status==="Pending"
   ).length;
 
-  if(pendingHigh>0){
-    warnings.push({
-      level:"high",
-      text:`${pendingHigh} high-priority complaint(s) are still pending and require management review.`
-    });
-  }
+  if(pendingHigh)warnings.push({
+    css:"warning-item",
+    text:`${pendingHigh} high-priority complaint(s) are still pending and require management review.`
+  });
 
-  if(!warnings.length){
-    warnings.push({
-      level:"info",
-      text:"No significant warning indicators were identified in the current complaint records."
-    });
-  }
+  if(!warnings.length)warnings.push({
+    css:"warning-item warning-info",
+    text:"No significant warning indicators were identified in the current complaint records."
+  });
 
   document.getElementById("earlyWarnings").innerHTML=
-    warnings.map(w=>{
-      const css=w.level==="high"?"warning-item":
-        w.level==="medium"?"warning-item warning-medium":
-        "warning-item warning-info";
+    warnings.map(x=>`<div class="${x.css}">${safe(x.text)}</div>`).join("");
 
-      return `<div class="${css}">${safe(w.text)}</div>`;
-    }).join("");
+  document.getElementById("riskRecords").innerHTML=customers.map(x=>{
+    const css=x.level==="High"?"risk-high":x.level==="Medium"?"risk-medium":"risk-low";
+    return `<tr>
+      <td>${safe(x.name)}</td><td><span class="risk-score">${x.score}/100</span></td>
+      <td><span class="risk-badge ${css}">${x.level} Risk</span></td>
+      <td>${safe(x.reasons)}</td>
+    </tr>`;
+  }).join("");
 
-  document.getElementById("riskRecords").innerHTML=
-    customers.map(customer=>{
-      const css=customer.level==="High"?"risk-high":
-        customer.level==="Medium"?"risk-medium":"risk-low";
-
-      return `
-        <tr>
-          <td>${safe(customer.name)}</td>
-          <td><span class="risk-score">${customer.score}/100</span></td>
-          <td><span class="risk-badge ${css}">${customer.level} Risk</span></td>
-          <td>${safe(customer.reasons)}</td>
-        </tr>
-      `;
-    }).join("");
-
-  document.getElementById("riskEmpty").style.display=
-    customers.length?"none":"block";
-}
-
-function makeRiskBar(label,count,total,color){
-  const percentage=total?count/total*100:0;
-
-  return `
-    <div class="bar-row">
-      <div class="bar-label">
-        <span>${label}</span>
-        <strong>${count}</strong>
-      </div>
-      <div class="bar-track">
-        <div style="height:100%;width:${percentage}%;background:${color};border-radius:20px"></div>
-      </div>
-    </div>
-  `;
+  document.getElementById("riskEmpty").style.display=customers.length?"none":"block";
 }
 
 /* AI DECISION ASSISTANT */
@@ -679,65 +639,44 @@ function askAssistant(){
 
   const q=question.toLowerCase();
   const answer=document.getElementById("assistantAnswer");
-
   const total=complaints.length;
-
-  const high=complaints.filter(
-    x=>String(x.priority||"").toLowerCase().startsWith("high")
-  ).length;
-
+  const high=complaints.filter(x=>String(x.priority||"").toLowerCase().startsWith("high")).length;
   const pending=complaints.filter(x=>x.status==="Pending").length;
   const resolved=complaints.filter(x=>x.status==="Resolved").length;
-
   const negative=complaints.filter(x=>x.sentiment==="Negative").length;
   const positive=complaints.filter(x=>x.sentiment==="Positive").length;
-
   const loyal=complaints.filter(x=>x.customerType==="Loyal").length;
-
   const categories=countBy("category");
   const departments=countBy("department");
-
   let response="";
 
   if(!total){
     response="There are currently no complaint records available. Submit a complaint first to enable management analysis.";
-
   }else if(q.includes("risk")||q.includes("churn")||q.includes("warning")){
     const risks=getCustomerRiskData();
-    const highRisk=risks.filter(x=>x.level==="High").length;
-    const mediumRisk=risks.filter(x=>x.level==="Medium").length;
-
-    response=`Customer risk overview:\n• Assessed customers: ${risks.length}\n• High risk: ${highRisk}\n• Medium risk: ${mediumRisk}\n• Low risk: ${risks.length-highRisk-mediumRisk}\n\nRecommendation: review high-risk customers and follow up on unresolved complaints.`;
-
+    const h=risks.filter(x=>x.level==="High").length;
+    const m=risks.filter(x=>x.level==="Medium").length;
+    response=`Customer risk overview:\n• Assessed customers: ${risks.length}\n• High risk: ${h}\n• Medium risk: ${m}\n• Low risk: ${risks.length-h-m}\n\nRecommendation: review high-risk customers and follow up on unresolved complaints.`;
   }else if(q.includes("common")||q.includes("category")||q.includes("cause")||q.includes("reason")){
-    response=`The most common complaint category is "${categories[0]?.[0]||"N/A"}" with ${categories[0]?.[1]||0} recorded complaint(s). Management should investigate the recurring issues in this category.`;
-
+    response=`The most common complaint category is "${categories[0]?.[0]||"N/A"}" with ${categories[0]?.[1]||0} recorded complaint(s). Management should investigate recurring issues in this category.`;
   }else if(q.includes("department")||q.includes("team")){
     response=`The department with the most complaints is "${departments[0]?.[0]||"N/A"}" with ${departments[0]?.[1]||0} complaint(s). Consider reviewing its workload and service processes.`;
-
   }else if(q.includes("high")||q.includes("priority")||q.includes("urgent")){
     response=`There are ${high} high-priority complaints in total, including ${complaints.filter(x=>String(x.priority||"").toLowerCase().startsWith("high")&&x.status==="Pending").length} that are still pending. These should be reviewed first.`;
-
   }else if(q.includes("pending")||q.includes("unresolved")){
     response=`There are ${pending} pending complaints and ${resolved} resolved complaints. Management should monitor pending cases and ensure timely follow-up.`;
-
   }else if(q.includes("resolved")||q.includes("closed")){
     response=`There are ${resolved} resolved complaints out of ${total} total complaints.`;
-
   }else if(q.includes("negative")||q.includes("sentiment")||q.includes("customer satisfaction")){
     response=`The records contain ${negative} negative-sentiment complaints and ${positive} positive-sentiment complaints. Negative cases may need additional customer follow-up.`;
-
   }else if(q.includes("loyal")||q.includes("customer")){
     response=`There are ${loyal} loyal customers and ${complaints.filter(x=>x.customerType==="Regular").length} regular customers in the complaint records. Consider prioritizing retention and follow-up for loyal customers.`;
-
   }else if(q.includes("improve")||q.includes("recommend")||q.includes("management")||q.includes("what should")){
     response=`Management overview:\n• Total complaints: ${total}\n• High priority: ${high}\n• Pending: ${pending}\n• Negative sentiment: ${negative}\n• Most common category: ${categories[0]?.[0]||"N/A"}\n• Most affected department: ${departments[0]?.[0]||"N/A"}\n\nRecommendation: prioritize high-priority pending cases, investigate recurring complaint categories and improve follow-up for customers with negative experiences.`;
-
   }else if(q.includes("total")||q.includes("how many")||q.includes("number")){
     response=`Current complaint overview:\n• Total complaints: ${total}\n• High priority: ${high}\n• Pending: ${pending}\n• Resolved: ${resolved}\n• Negative sentiment: ${negative}\n• Loyal customers: ${loyal}`;
-
   }else{
-    response=`I can help analyze the available complaint records.\n\nTry asking about total complaints, high-priority cases, pending complaints, common categories, departments, customer sentiment, customer risk or management recommendations.`;
+    response="I can help analyze total complaints, high-priority cases, pending complaints, common categories, departments, customer sentiment, customer risk or management recommendations.";
   }
 
   answer.textContent=response;
@@ -749,45 +688,33 @@ function quickAsk(question){
   askAssistant();
 }
 
-/* COMPLAINT FILTERS */
+/* FILTERS */
 
 function searchComplaints(){
   const query=document.getElementById("complaintSearch").value.toLowerCase();
   const status=document.getElementById("statusFilter").value;
   const priority=document.getElementById("priorityFilter").value;
   const sentiment=document.getElementById("sentimentFilter").value;
-
   const rows=document.querySelectorAll("#records tr");
   let visibleCount=0;
 
   rows.forEach(row=>{
-    const index=Number(row.dataset.index);
-    const complaint=complaints[index];
-
+    const complaint=complaints[Number(row.dataset.index)];
     if(!complaint)return;
 
-    const matchesSearch=row.textContent.toLowerCase().includes(query);
-    const matchesStatus=status==="All"||complaint.status===status;
-
-    const matchesPriority=priority==="All"||
-      String(complaint.priority||"").toLowerCase().startsWith(priority.toLowerCase());
-
-    const matchesSentiment=sentiment==="All"||
-      (complaint.sentiment||"Neutral")===sentiment;
-
-    const visible=matchesSearch&&matchesStatus&&matchesPriority&&matchesSentiment;
+    const visible=
+      row.textContent.toLowerCase().includes(query)&&
+      (status==="All"||complaint.status===status)&&
+      (priority==="All"||String(complaint.priority||"").toLowerCase().startsWith(priority.toLowerCase()))&&
+      (sentiment==="All"||(complaint.sentiment||"Neutral")===sentiment);
 
     row.style.display=visible?"":"none";
-
     if(visible)visibleCount++;
   });
 
   document.getElementById("filterCount").textContent=
     `Showing ${visibleCount} of ${complaints.length} complaints`;
-
-  document.getElementById("empty").style.display=
-    complaints.length===0?"block":"none";
-
+  document.getElementById("empty").style.display=complaints.length?"none":"block";
   document.getElementById("noResults").style.display=
     complaints.length>0&&visibleCount===0?"block":"none";
 }
@@ -797,7 +724,6 @@ function resetFilters(){
   document.getElementById("statusFilter").value="All";
   document.getElementById("priorityFilter").value="All";
   document.getElementById("sentimentFilter").value="All";
-
   searchComplaints();
 }
 
@@ -805,74 +731,49 @@ function resetFilters(){
 
 function renderDashboard(){
   document.getElementById("total").textContent=complaints.length;
+  document.getElementById("highCount").textContent=complaints.filter(x=>String(x.priority||"").toLowerCase().startsWith("high")).length;
+  document.getElementById("pending").textContent=complaints.filter(x=>x.status==="Pending").length;
+  document.getElementById("resolved").textContent=complaints.filter(x=>x.status==="Resolved").length;
+  document.getElementById("loyalCount").textContent=complaints.filter(x=>x.customerType==="Loyal").length;
+  document.getElementById("regularCount").textContent=complaints.filter(x=>x.customerType==="Regular").length;
+  document.getElementById("positiveCount").textContent=complaints.filter(x=>x.sentiment==="Positive").length;
+  document.getElementById("neutralCount").textContent=complaints.filter(x=>(x.sentiment||"Neutral")==="Neutral").length;
+  document.getElementById("negativeCount").textContent=complaints.filter(x=>x.sentiment==="Negative").length;
 
-  document.getElementById("highCount").textContent=
-    complaints.filter(x=>String(x.priority||"").toLowerCase().startsWith("high")).length;
-
-  document.getElementById("pending").textContent=
-    complaints.filter(x=>x.status==="Pending").length;
-
-  document.getElementById("resolved").textContent=
-    complaints.filter(x=>x.status==="Resolved").length;
-
-  document.getElementById("loyalCount").textContent=
-    complaints.filter(x=>x.customerType==="Loyal").length;
-
-  document.getElementById("regularCount").textContent=
-    complaints.filter(x=>x.customerType==="Regular").length;
-
-  document.getElementById("positiveCount").textContent=
-    complaints.filter(x=>x.sentiment==="Positive").length;
-
-  document.getElementById("neutralCount").textContent=
-    complaints.filter(x=>(x.sentiment||"Neutral")==="Neutral").length;
-
-  document.getElementById("negativeCount").textContent=
-    complaints.filter(x=>x.sentiment==="Negative").length;
-
-  document.getElementById("records").innerHTML=
-    complaints.map((x,i)=>`
-      <tr data-index="${i}">
-        <td>${safe(x.customer)}</td>
-        <td>${x.date?safe(new Date(x.date).toLocaleDateString()):"N/A"}</td>
-        <td>${safe(x.category)}</td>
-        <td>
-          <span class="tag ${String(x.priority||"").toLowerCase().split(" ")[0]}">
-            ${safe(x.priority||"Medium")}
-          </span>
-        </td>
-        <td>${safe(x.department||"Customer Support")}</td>
-        <td>
-          <select onchange="assignEmployee(${i},this.value)">
-            <option value="" ${!x.employee?"selected":""}>Unassigned</option>
-            <option value="Ahmed" ${x.employee==="Ahmed"?"selected":""}>Ahmed</option>
-            <option value="Sara" ${x.employee==="Sara"?"selected":""}>Sara</option>
-            <option value="Youssef" ${x.employee==="Youssef"?"selected":""}>Youssef</option>
-            <option value="Mariam" ${x.employee==="Mariam"?"selected":""}>Mariam</option>
-          </select>
-        </td>
-        <td>${safe(x.sentiment||"Neutral")}</td>
-        <td>${safe(x.suggested_solution||"Not available")}</td>
-        <td>${safe(x.customerReply||"Not available")}</td>
-        <td>${safe(x.summary||"No summary available")}</td>
-        <td><span class="tag">${safe(x.status||"Pending")}</span></td>
-        <td>
-          <button onclick="viewDetails(${i})">View Details</button>
-          ${x.status==="Resolved"?
-            '<button disabled>Resolved</button>':
-            `<button onclick="resolveComplaint(${i})">Resolve</button>`
-          }
-        </td>
-      </tr>
-    `).join("");
+  document.getElementById("records").innerHTML=complaints.map((x,i)=>`
+    <tr data-index="${i}">
+      <td>${safe(x.customer)}</td>
+      <td>${x.date?safe(new Date(x.date).toLocaleDateString()):"N/A"}</td>
+      <td>${safe(x.category)}</td>
+      <td><span class="tag ${String(x.priority||"").toLowerCase().split(" ")[0]}">${safe(x.priority||"Medium")}</span></td>
+      <td>${safe(x.department||"Customer Support")}</td>
+      <td>
+        <select ${currentUser?.role!=="Admin"?"disabled":""} onchange="assignEmployee(${i},this.value)">
+          <option value="" ${!x.employee?"selected":""}>Unassigned</option>
+          <option value="Ahmed" ${x.employee==="Ahmed"?"selected":""}>Ahmed</option>
+          <option value="Sara" ${x.employee==="Sara"?"selected":""}>Sara</option>
+          <option value="Youssef" ${x.employee==="Youssef"?"selected":""}>Youssef</option>
+          <option value="Mariam" ${x.employee==="Mariam"?"selected":""}>Mariam</option>
+        </select>
+      </td>
+      <td>${safe(x.sentiment||"Neutral")}</td>
+      <td>${safe(x.suggested_solution||"Not available")}</td>
+      <td>${safe(x.customerReply||"Not available")}</td>
+      <td>${safe(x.summary||"No summary available")}</td>
+      <td><span class="tag">${safe(x.status||"Pending")}</span></td>
+      <td>
+        <button onclick="viewDetails(${i})">View Details</button>
+        ${x.status==="Resolved"?'<button disabled>Resolved</button>':
+        `<button onclick="resolveComplaint(${i})">Resolve</button>`}
+      </td>
+    </tr>
+  `).join("");
 
   drawPriorityChart();
   renderBusinessIntelligence();
   renderPredictiveAnalytics();
   searchComplaints();
 }
-
-/* PRIORITY CHART */
 
 function drawPriorityChart(){
   const canvas=document.getElementById("priorityChart");
@@ -882,7 +783,6 @@ function drawPriorityChart(){
   if(!rect.width)return;
 
   const ratio=window.devicePixelRatio||1;
-
   canvas.width=rect.width*ratio;
   canvas.height=rect.height*ratio;
 
@@ -894,15 +794,10 @@ function drawPriorityChart(){
     complaints.filter(x=>String(x.priority||"").toLowerCase().startsWith("medium")).length,
     complaints.filter(x=>String(x.priority||"").toLowerCase().startsWith("low")).length
   ];
-
   const labels=["High","Medium","Low"];
   const colors=["#dc5555","#e8ad43","#20a080"];
   const max=Math.max(1,...values);
-
-  const width=rect.width;
-  const height=rect.height;
-  const left=55;
-
+  const width=rect.width,height=rect.height,left=55;
   const barWidth=Math.min(65,(width-100)/3);
   const gap=(width-110-barWidth*3)/2;
 
@@ -916,19 +811,16 @@ function drawPriorityChart(){
 
     ctx.fillStyle="#edf1f6";
     ctx.fillRect(x,35,barWidth,height-70);
-
     ctx.fillStyle=colors[i];
     ctx.fillRect(x,y,barWidth,barHeight);
-
     ctx.fillStyle="#30445f";
     ctx.textAlign="center";
-
     ctx.fillText(labels[i],x+barWidth/2,height-17);
     ctx.fillText(String(value),x+barWidth/2,Math.max(17,y-12));
   });
 }
 
-/* COMPLAINT DETAILS */
+/* COMPLAINT ACTIONS */
 
 function viewDetails(i){
   const x=complaints[i];
@@ -951,7 +843,6 @@ function viewDetails(i){
     <div class="detail-item"><strong>Summary:</strong><br>${safe(x.summary||"Not available")}</div>
     <div class="detail-item"><strong>Status:</strong> ${safe(x.status)}</div>
   `;
-
   document.getElementById("detailsModal").style.display="flex";
 }
 
@@ -960,30 +851,36 @@ function closeDetails(){
 }
 
 function assignEmployee(i,employee){
+  if(!currentUser||currentUser.role!=="Admin"){
+    alert("Only administrators can assign employees.");
+    renderDashboard();
+    return;
+  }
   if(!complaints[i])return;
-
   complaints[i].employee=employee;
   save();
   renderDashboard();
 }
 
 function resolveComplaint(i){
+  if(!currentUser)return;
   if(!complaints[i])return;
-
   complaints[i].status="Resolved";
   save();
   renderDashboard();
 }
 
 function clearRecords(){
+  if(!currentUser||currentUser.role!=="Admin"){
+    alert("Administrator access required.");
+    return;
+  }
   if(confirm("Clear all demo records?")){
     complaints=[];
     save();
     renderDashboard();
   }
 }
-
-/* MODAL */
 
 document.getElementById("detailsModal").addEventListener("click",e=>{
   if(e.target.id==="detailsModal")closeDetails();
@@ -1008,7 +905,6 @@ document.getElementById("complaintForm").addEventListener("submit",async e=>{
 
   btn.disabled=true;
   btn.textContent="Analyzing...";
-
   result.style.display="block";
   result.textContent="SmartCare AI is analyzing your complaint...";
 
@@ -1025,14 +921,10 @@ document.getElementById("complaintForm").addEventListener("submit",async e=>{
     let analysis=data.analysis??data;
 
     if(typeof analysis==="string"){
-      try{
-        analysis=JSON.parse(analysis.replace(/```json|```/g,"").trim());
-      }catch{}
+      try{analysis=JSON.parse(analysis.replace(/```json|```/g,"").trim());}catch{}
     }
 
-    if(!analysis||typeof analysis!=="object"){
-      throw new Error("Invalid AI response format");
-    }
+    if(!analysis||typeof analysis!=="object")throw new Error("Invalid AI response format");
 
     const record={
       ...complaint,
@@ -1045,8 +937,7 @@ document.getElementById("complaintForm").addEventListener("submit",async e=>{
       suggested_solution:analysis.suggested_solution||"",
       customerReply:analysis.customerReply||analysis.customer_reply||"",
       summary:analysis.summary||complaint.message,
-      customerType:analysis.customerType||
-        (complaint.purchaseCount>=3?"Loyal":"Regular"),
+      customerType:analysis.customerType||(complaint.purchaseCount>=3?"Loyal":"Regular"),
       employee:"",
       status:"Pending",
       date:new Date().toISOString()
@@ -1054,7 +945,8 @@ document.getElementById("complaintForm").addEventListener("submit",async e=>{
 
     complaints.unshift(record);
     save();
-    renderDashboard();
+
+    if(currentUser)renderDashboard();
 
     result.textContent=
       "Complaint analyzed successfully!\n\n"+
@@ -1071,16 +963,14 @@ document.getElementById("complaintForm").addEventListener("submit",async e=>{
     document.getElementById("purchaseCount").value=0;
 
   }catch(err){
-    result.textContent=
-      "Unable to analyze the complaint. Please try again.\n"+err.message;
-
+    result.textContent="Unable to analyze the complaint. Please try again.\n"+err.message;
   }finally{
     btn.disabled=false;
     btn.textContent="Submit Complaint";
   }
 });
 
-/* KEYBOARD AND RESIZE */
+/* KEYBOARD AND INITIALIZATION */
 
 document.getElementById("managementQuestion").addEventListener("keydown",e=>{
   if(e.key==="Enter")askAssistant();
@@ -1093,7 +983,7 @@ window.addEventListener("resize",()=>{
 });
 
 renderDashboard();
+showPage("customer");
 </script>
-
 </body>
 </html>
