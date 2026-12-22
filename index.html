@@ -137,39 +137,67 @@ h1{font-size:24px}
     </div>
   </div>
 
-  <div class="panel">
-    <h2>Complaint Records</h2>
-    <div style="margin:15px 0">
- <select id="statusFilter" onchange="searchComplaints()"
-  <select id="priorityFilter" onchange="searchComplaints()"
-  style="width:100%;padding:12px;margin-bottom:12px;border:1px solid #ddd;border-radius:8px">
-  <option value="All">All Priorities</option>
-  <option value="High">High Priority</option>
-  <option value="Medium">Medium Priority</option>
-  <option value="Low">Low Priority</option>
-</select> 
-  style="width:100%;padding:12px;margin-bottom:12px;border:1px solid #ddd;border-radius:8px">
-  <option value="All">All Statuses</option>
-  <option value="Pending">Pending</option>
-  <option value="Resolved">Resolved</option>
-</select>
-            <th>Customer</th>
-            <th>Date</th>
-            <th>Category</th>
-            <th>Priority</th>
-            <th>Department</th>
-            <th>Sentiment</th>
-<th>Suggested Solution</th>
-            <th>Customer Reply</th>
-            <th>Complaint Summary</th>
-            <th>Status</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="records"></tbody>
-      </table>
-      <div id="empty" class="empty">No complaints have been submitted yet.</div>
+
+<div class="panel">
+  <h2>Complaint Records</h2>
+
+  <div style="margin:15px 0">
+
+    <input
+      type="text"
+      id="complaintSearch"
+      placeholder="Search complaints..."
+      oninput="searchComplaints()"
+      style="width:100%;padding:12px;margin-bottom:12px;border:1px solid #ddd;border-radius:8px"
+    >
+
+    <select id="statusFilter" onchange="searchComplaints()"
+      style="width:100%;padding:12px;margin-bottom:12px;border:1px solid #ddd;border-radius:8px">
+      <option value="All">All Statuses</option>
+      <option value="Pending">Pending</option>
+      <option value="Resolved">Resolved</option>
+    </select>
+
+    <select id="priorityFilter" onchange="searchComplaints()"
+      style="width:100%;padding:12px;margin-bottom:12px;border:1px solid #ddd;border-radius:8px">
+      <option value="All">All Priorities</option>
+      <option value="High">High Priority</option>
+      <option value="Medium">Medium Priority</option>
+      <option value="Low">Low Priority</option>
+    </select>
+
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Date</th>
+          <th>Category</th>
+          <th>Priority</th>
+          <th>Department</th>
+          <th>Sentiment</th>
+          <th>Suggested Solution</th>
+          <th>Customer Reply</th>
+          <th>Complaint Summary</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="records"></tbody>
+    </table>
+
+    <div id="empty" class="empty">
+      No complaints have been submitted yet.
     </div>
+  </div>
+
+  <button onclick="clearRecords()" style="background:#64748b">
+    Clear Demo Records
+  </button>
+</div>
+
     <button onclick="clearRecords()" style="background:#64748b">Clear Demo Records</button>
   </div>
 </section>
