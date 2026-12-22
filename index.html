@@ -332,10 +332,16 @@ function renderDashboard(){
 <td>${safe(x.customerReply||"Not available")}</td>
 <td>${safe(x.summary||"No summary available")}</td>
 <td><span class="tag">${safe(x.status)}</span></td>
-      <td>${x.status==="Resolved"
-        ? '<button disabled>Resolved</button>'
-        : `<button onclick="resolveComplaint(${i})">Resolve</button>`}
-      </td>
+      <td>
+  <button onclick="viewDetails(${i})"
+    style="background:#167d91;margin:3px">
+    View Details
+  </button>
+
+  ${x.status==="Resolved"
+    ? '<button disabled>Resolved</button>'
+    : `<button onclick="resolveComplaint(${i})">Resolve</button>`}
+</td>
     </tr>
   `).join("");
 
