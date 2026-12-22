@@ -211,6 +211,28 @@ h1{font-size:24px}
   </button>
 </div>
 </section>
+  
+<div id="detailsModal" class="hidden"
+  style="position:fixed;inset:0;background:#10274699;
+  z-index:1000;display:none;align-items:center;
+  justify-content:center;padding:20px">
+
+  <div style="background:white;width:100%;max-width:650px;
+    max-height:85vh;overflow-y:auto;padding:28px;
+    border-radius:16px;box-shadow:0 10px 40px #0003">
+
+    <h2>Complaint Details</h2>
+
+    <div id="detailsContent"></div>
+
+    <button onclick="closeDetails()"
+      style="background:#64748b">
+      Close
+    </button>
+
+  </div>
+</div>
+
 </main>
 
 <footer>SmartCare AI · Intelligent Customer Support Automation · Demo Project</footer>
@@ -368,6 +390,62 @@ function drawPriorityChart(){
     ctx.fillText(labels[i],x+barWidth/2,height-17);
     ctx.fillText(String(value),x+barWidth/2,Math.max(17,y-12));
   });
+}
+
+function viewDetails(i){
+  const x = complaints[i];
+
+  if(!x) return;
+
+  document.getElementById("detailsContent").innerHTML = `
+    <div style="line-height:2">
+
+      <p><strong>Customer:</strong> ${safe(x.customer)}</p>
+
+      <p><strong>Email:</strong> ${safe(x.email || "Not provided")}</p>
+
+      <p><strong>Order ID:</strong> ${safe(x.orderId || "Not provided")}</p>
+
+      <p><strong>Customer Type:</strong> ${safe(x.customerType)}</p>
+
+      <hr>
+
+      <p><strong>Complaint Category:</strong> ${safe(x.category)}</p>
+
+      <p><strong>Complaint Description:</strong><br>
+      ${safe(x.message)}</p>
+
+      <p><strong>Priority:</strong> ${safe(x.priority)}</p>
+
+      <p><strong>Sentiment:</strong> ${safe(x.sentiment || "Neutral")}</p>
+
+      <p><strong>Department:</strong> ${safe(x.department)}</p>
+
+      <hr>
+
+      <p><strong>AI Suggested Solution:</strong><br>
+      ${safe(x.suggested_solution || "Not available")}</p>
+
+      <p><strong>AI Customer Reply:</strong><br>
+      ${safe(x.customerReply || "Not available")}</p>
+
+      <p><strong>Summary:</strong><br>
+      ${safe(x.summary || "Not available")}</p>
+
+      <p><strong>Status:</strong> ${safe(x.status)}</p>
+
+    </div>
+  `;
+
+  const modal = document.getElementById("detailsModal");
+  modal.style.display = "flex";
+  modal.classList.remove("hidden");
+}
+
+function closeDetails(){
+  const modal = document.getElementById("detailsModal");
+  modal.style.display = "none";
+  modal.classList.add("hidden");
 }
 
 function resolveComplaint(i){
