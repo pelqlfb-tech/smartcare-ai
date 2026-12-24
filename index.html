@@ -646,25 +646,35 @@ document.getElementById("complaintForm").addEventListener("submit", async functi
       throw new Error("AI service returned HTTP " + response.status);
     }
 
-    const aiResult = await response.json();
+   const payload = await response.json();
+let aiResult = payload.analysis ?? payload;
 
-    const record = {
-      customer_name: customer,
-      customer_email: email,
-      order_id: orderId,
-      previous_purchases: purchases,
-      complaint_type: category,
-      description: message,
-      ai_category: aiResult.category || aiResult.complaintCategory || category,
-      priority: aiResult.priority || "Medium",
-      department: aiResult.department || "Customer Support",
-      sentiment: aiResult.sentiment || "Neutral",
-     suggested_solution: aiResult.suggested_solution || aiResult.suggestedSolution || aiResult.solution || "",
-     customer_reply: aiResult.customerReply || aiResult.customer_reply || aiResult.reply || "",
-      summary: aiResult.summary || message,
-      customer_type: purchases >= 3 ? "Loyal" : "Regular"
-    };
+if (typeof aiResult === "string") {
+  aiResult = JSON.parse(
+    aiResult.replace(/```json|```/g, "").trim()
+  );
+}
 
+if (!aiResult || typeof aiResult !== "object" || Array.isArray(aiResult)) {
+  throw new Error("Invalid AI analysis response.");
+}
+
+const record = {
+  customer_name: customer,
+  customer_email: email,
+  order_id: orderId,
+  previous_purchases: purchases,
+  complaint_type: category,
+  description: message,
+  ai_category: aiResult.category || aiResult.complaintCategory || category,
+  priority: aiResult.priority || "Medium",
+  department: aiResult.department || "Customer Support",
+  sentiment: aiResult.sentiment || "Neutral",
+  suggested_solution: aiResult.suggested_solution || aiResult.suggestedSolution || aiResult.solution || "",
+  customer_reply: aiResult.customerReply || aiResult.customer_reply || aiResult.reply || "",
+  summary: aiResult.summary || message,
+  customer_type: purchases >= 3 ? "Loyal" : "Regular"
+};
     /*
       Public complaint submission is intentionally not written
       directly to the protected complaints table.
