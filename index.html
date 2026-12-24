@@ -659,8 +659,8 @@ document.getElementById("complaintForm").addEventListener("submit", async functi
       priority: aiResult.priority || "Medium",
       department: aiResult.department || "Customer Support",
       sentiment: aiResult.sentiment || "Neutral",
-      suggested_solution: aiResult.suggestedSolution || aiResult.solution || "",
-      customer_reply: aiResult.customerReply || aiResult.reply || "",
+     suggested_solution: aiResult.suggested_solution || aiResult.suggestedSolution || aiResult.solution || "",
+     customer_reply: aiResult.customerReply || aiResult.customer_reply || aiResult.reply || "",
       summary: aiResult.summary || message,
       customer_type: purchases >= 3 ? "Loyal" : "Regular"
     };
@@ -680,7 +680,7 @@ document.getElementById("complaintForm").addEventListener("submit", async functi
       "Sentiment: " + record.sentiment + "\n\n" +
       "Suggested Solution: " + record.suggested_solution + "\n\n" +
       "AI Customer Reply: " + record.customer_reply +
-      "\n\nAI analysis completed. The complaint has not yet been saved to a company database.";
+      "\n\nYour complaint has been recorded successfully.";
 
   } catch (error) {
     result.textContent =
