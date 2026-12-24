@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,61 +30,48 @@ textarea{height:120px;resize:vertical}
 .stat{padding:21px;border-radius:13px;background:#f5f8fc;border:1px solid #e3ebf5;color:#62748a;font-weight:600}
 .stat strong{display:block;font-size:30px;margin-top:12px;color:#087E8B}
 .table-wrap{overflow-x:auto;margin-top:18px}
-table{width:100%;border-collapse:collapse;min-width:1100px}
+table{width:100%;border-collapse:collapse;min-width:900px}
 th,td{text-align:left;padding:13px;border-bottom:1px solid #edf1f6;font-size:13px;vertical-align:top}
 th{color:#61738b;background:#f6f9fc;text-transform:uppercase}
-.tag{display:inline-block;padding:6px 10px;border-radius:20px;background:#edf2f7;font-size:12px;font-weight:700}
-.high{background:#ffe8e7;color:#b42318}
-.medium{background:#fff3d7;color:#946200}
-.low{background:#e5f5ec;color:#167447}
 .hidden{display:none!important}
-.admin-only.hidden{display:none!important}
 .empty{text-align:center;color:#8491a3;padding:25px}
 .chart-area{height:230px;position:relative}
 canvas{width:100%;height:100%}
 footer{text-align:center;color:#8491a3;padding:28px;font-size:13px}
 .modal-overlay{position:fixed;inset:0;background:#102746bb;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
-.modal-box{background:white;width:100%;max-width:650px;max-height:85vh;overflow-y:auto;padding:28px;border-radius:16px;box-shadow:0 10px 40px #0003}
+.modal-box{background:white;width:100%;max-width:650px;max-height:85vh;overflow-y:auto;padding:28px;border-radius:16px}
 .detail-item{padding:10px 0;border-bottom:1px solid #edf1f6;line-height:1.7}
-.detail-item strong{color:#163657}
 .filter-area{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:15px 0}
-.filter-area input,.filter-area select{margin:0}
 .bi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:18px}
-.bi-card{background:#f7f9fc;border:1px solid #e4ebf3;border-radius:12px;padding:18px}
+.bi-card,.assistant-box,.user-management{background:#f7f9fc;border:1px solid #e4ebf3;border-radius:12px;padding:18px}
 .bi-card h3{margin:0 0 15px;color:#163657;font-size:16px}
 .bar-row{margin:13px 0}
 .bar-label{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:6px}
 .bar-track{height:10px;background:#e4ebf3;border-radius:20px;overflow:hidden}
 .bar-fill{height:100%;background:linear-gradient(90deg,#087E8B,#20a99e);border-radius:20px}
 .recommendation{padding:13px;margin:10px 0;border-radius:9px;background:#f0faf8;border-left:4px solid #20a99e;font-size:13px;line-height:1.6}
-.assistant-box{background:#f7f9fc;border:1px solid #e4ebf3;border-radius:12px;padding:20px;margin-top:18px}
+.assistant-box,.user-management{margin-top:18px}
 .assistant-answer{display:none;margin-top:15px;background:#f0faf8;border-left:4px solid #20a99e;padding:17px;border-radius:9px;white-space:pre-wrap;line-height:1.8}
 .quick-questions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 .quick-questions button{background:#e8f1f7;color:#24506b}
-.risk-badge{display:inline-block;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:800}
-.risk-high{background:#ffe8e7;color:#b42318}
-.risk-medium{background:#fff3d7;color:#946200}
-.risk-low{background:#e5f5ec;color:#167447}
-.risk-score{font-size:15px;font-weight:800;color:#142B49}
 .warning-item{padding:13px;margin:10px 0;border-radius:9px;background:#fff5f4;border-left:4px solid #D94B55;font-size:13px;line-height:1.6}
 .warning-medium{background:#fff9e9;border-left-color:#E99A32}
-.warning-info{background:#f0faf8;border-left-color:#087E8B}
 .auth-panel{max-width:480px;margin:45px auto}
 .auth-panel h1{text-align:center}
 .auth-note{background:#fff8e8;border-left:4px solid #F0A44B;padding:13px;border-radius:8px;font-size:13px;line-height:1.6;margin-top:15px}
-.user-management{background:#f7f9fc;border:1px solid #e4ebf3;padding:20px;border-radius:12px;margin-top:20px}
+.demo-login{background:#f0faf8;border:1px solid #ccebe3;border-radius:12px;padding:17px;margin-top:20px;line-height:1.8}
+.demo-login button{width:100%;margin:10px 0 0}
+#logoutTab{background:#b42318}
 .user-management form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .user-management form button{grid-column:1/-1}
-
-/* SAAS SUBSCRIPTION PLANS */
 .plans-section{margin-top:35px;padding-top:28px;border-top:1px solid #e4ebf3}
 .plans-heading{text-align:center;margin-bottom:25px}
 .plans-heading h2{color:#142B49;font-size:27px;margin-bottom:8px}
 .plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
-.plan-card{position:relative;border:1px solid #DCE5EF;border-radius:15px;padding:24px;background:#fff;display:flex;flex-direction:column}
+.plan-card{border:1px solid #DCE5EF;border-radius:15px;padding:24px;background:#fff;display:flex;flex-direction:column}
 .plan-card.featured{border:2px solid #087E8B;background:#f5fbfb}
 .plan-label{display:inline-block;background:#e8f1f7;color:#24506b;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:800;width:max-content}
-.plan-card.featured .plan-label{background:#087E8B;color:white}
+.featured .plan-label{background:#087E8B;color:white}
 .plan-card h3{font-size:21px;color:#142B49;margin:17px 0 8px}
 .plan-price{font-size:29px;font-weight:800;color:#087E8B;margin:10px 0}
 .plan-price small{font-size:13px;color:#718096;font-weight:500}
@@ -94,36 +80,31 @@ footer{text-align:center;color:#8491a3;padding:28px;font-size:13px}
 .plan-features li{padding:9px 0;border-bottom:1px solid #edf1f6;font-size:13px;color:#40536b}
 .plan-features li:before{content:"✓";color:#15966B;font-weight:800;margin-right:9px}
 .plan-button{width:100%;margin:0;margin-top:auto;padding:13px}
-.plan-card.featured .plan-button{background:#F0A44B;color:#142B49}
-.plan-card.featured .plan-button:hover{background:#e49a40}
+.featured .plan-button{background:#F0A44B;color:#142B49}
 .subscription-status{margin-top:22px;padding:18px;background:#f0faf8;border:1px solid #ccebe3;border-left:5px solid #20a99e;border-radius:11px;line-height:1.7}
-.subscription-status strong{color:#087E8B}
 .subscription-note{font-size:12px;color:#718096;margin-top:15px;line-height:1.6}
 .plan-current{display:inline-block;background:#e5f5ec;color:#167447;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800;margin-top:8px}
-
 @media(max-width:700px){
 .stats{grid-template-columns:repeat(2,1fr)}
 header{align-items:flex-start;gap:15px;flex-direction:column}
 .panel{padding:20px}
 main{padding:0 13px}
 h1{font-size:24px}
-.filter-area,.bi-grid{grid-template-columns:1fr}
-.plans-grid{grid-template-columns:1fr}
+.filter-area,.bi-grid,.plans-grid{grid-template-columns:1fr}
 }
 @media(max-width:420px){
-.stats{grid-template-columns:1fr}
-.user-management form{grid-template-columns:1fr}
+.stats,.user-management form{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
-
 <header>
   <div class="logo">SmartCare <span>AI</span></div>
   <nav>
     <button class="active" id="customerTab" onclick="showPage('customer')">Customer</button>
     <button id="adminTab" onclick="showPage('admin')" class="hidden">Admin Dashboard</button>
     <button id="staffLoginTab" onclick="showPage('login')">Staff Login</button>
+    <button id="logoutTab" onclick="logout()" class="hidden">Logout</button>
   </nav>
 </header>
 
@@ -142,9 +123,12 @@ h1{font-size:24px}
     <input id="purchaseCount" type="number" min="0" value="0">
     <label>Complaint Type</label>
     <select id="category">
-      <option>General Complaint</option><option>Damaged Product</option>
-      <option>Late Delivery</option><option>Refund Request</option>
-      <option>Payment Issue</option><option>Other</option>
+      <option>General Complaint</option>
+      <option>Damaged Product</option>
+      <option>Late Delivery</option>
+      <option>Refund Request</option>
+      <option>Payment Issue</option>
+      <option>Other</option>
     </select>
     <label>Describe Your Complaint</label>
     <textarea id="message" required placeholder="Explain what happened..."></textarea>
@@ -152,7 +136,6 @@ h1{font-size:24px}
   </form>
   <div id="result" class="result"></div>
 
-  <!-- SAAS BUSINESS MODEL -->
   <section class="plans-section" id="subscriptionPlans">
     <div class="plans-heading">
       <h2>SmartCare AI Subscription Plans</h2>
@@ -207,33 +190,36 @@ h1{font-size:24px}
       </div>
     </div>
     <div id="subscriptionStatus" class="subscription-status">
-      <strong>Subscription status:</strong> No plan selected yet. Choose a plan above to start your demo subscription.
+      <strong>Subscription status:</strong> No plan selected yet.
     </div>
-    <p class="subscription-note">
-      Demo notice: These plans and prices are illustrative. Selecting a plan only saves a demonstration subscription in this browser. No payment will be collected, and plan limits are not technically enforced.
-    </p>
+    <p class="subscription-note">Demo notice: Plans and prices are illustrative. No payment is collected and plan limits are not technically enforced.</p>
   </section>
 </section>
 
 <section id="loginPage" class="panel auth-panel hidden">
   <h1>Staff Login</h1>
-  <p class="muted">Sign in securely using your Supabase staff account.</p>
+  <p class="muted">Access the SmartCare AI management dashboard.</p>
   <form id="loginForm">
     <label>Email Address</label>
     <input id="loginEmail" type="email" required placeholder="Enter your email">
     <label>Password</label>
     <input id="loginPassword" type="password" required placeholder="Enter your password">
-    <button type="submit" style="width:100%;margin-top:20px">Login</button>
+    <button id="loginBtn" type="submit" style="width:100%;margin-top:20px">Login</button>
   </form>
   <div id="loginError" class="auth-note hidden"></div>
-  <div class="auth-note">Use an account created in Supabase Authentication and added to your SmartCare organization. The old browser demo credentials are no longer used.</div>
+  <div class="demo-login">
+    <strong>Demo Administrator Account</strong><br>
+    Email: <b>admin@smartcare.demo</b><br>
+    Password: <b>SmartCare2026</b>
+    <button type="button" onclick="fillDemoLogin()">Use Demo Account</button>
+  </div>
+  <div class="auth-note">Demo access requires a matching Supabase account and organization membership.</div>
 </section>
 
 <section id="adminPage" class="hidden">
-
   <div class="panel admin-only hidden">
     <h1>Admin Dashboard</h1>
-    <p class="muted">Welcome to SmartCare AI. Monitor and manage customer complaints.</p>
+    <p class="muted" id="welcomeText">Welcome to SmartCare AI. Monitor and manage customer complaints.</p>
     <div class="stats">
       <div class="stat">Total Complaints<strong id="total">0</strong></div>
       <div class="stat">High Priority<strong id="highCount">0</strong></div>
@@ -250,9 +236,7 @@ h1{font-size:24px}
   <div class="panel admin-only hidden">
     <h2>Complaint Analytics</h2>
     <p class="muted">Overview of complaint priorities</p>
-    <div class="chart-area">
-      <canvas id="priorityChart"></canvas>
-    </div>
+    <div class="chart-area"><canvas id="priorityChart"></canvas></div>
   </div>
 
   <div class="panel admin-only hidden">
@@ -264,49 +248,29 @@ h1{font-size:24px}
       <div class="stat">Negative Complaints<strong id="negativeComplaints">0</strong></div>
     </div>
     <div class="bi-grid">
-      <div class="bi-card">
-        <h3>Root Cause Analysis</h3>
-        <div id="rootCauseBars"></div>
-      </div>
-      <div class="bi-card">
-        <h3>Department Performance</h3>
-        <div id="departmentBars"></div>
-      </div>
-      <div class="bi-card">
-        <h3>Complaint Trends (Last 7 Days)</h3>
-        <div id="trendBars"></div>
-      </div>
-      <div class="bi-card">
-        <h3>Management Recommendations</h3>
-        <div id="managementRecommendations"></div>
-      </div>
+      <div class="bi-card"><h3>Root Cause Analysis</h3><div id="rootCauseBars"></div></div>
+      <div class="bi-card"><h3>Department Performance</h3><div id="departmentBars"></div></div>
+      <div class="bi-card"><h3>Complaint Trends (Last 7 Days)</h3><div id="trendBars"></div></div>
+      <div class="bi-card"><h3>Management Recommendations</h3><div id="managementRecommendations"></div></div>
     </div>
   </div>
 
   <div class="panel admin-only hidden">
     <h2>Predictive Analytics & Early Warning System</h2>
-    <p class="muted">Assess customer risk indicators, identify complaints requiring attention and generate early warnings.</p>
+    <p class="muted">Assess customer risk indicators and generate early warnings.</p>
     <div class="stats">
       <div class="stat">High Risk Customers<strong id="highRiskCount">0</strong></div>
       <div class="stat">Medium Risk Customers<strong id="mediumRiskCount">0</strong></div>
       <div class="stat">Low Risk Customers<strong id="lowRiskCount">0</strong></div>
     </div>
     <div class="bi-grid">
-      <div class="bi-card">
-        <h3>Customer Risk Overview</h3>
-        <div id="riskOverviewBars"></div>
-      </div>
-      <div class="bi-card">
-        <h3>Early Warning Alerts</h3>
-        <div id="earlyWarningAlerts"></div>
-      </div>
+      <div class="bi-card"><h3>Customer Risk Overview</h3><div id="riskOverviewBars"></div></div>
+      <div class="bi-card"><h3>Early Warning Alerts</h3><div id="earlyWarningAlerts"></div></div>
     </div>
     <h3>Customer Risk Assessment</h3>
     <div class="table-wrap">
       <table>
-        <thead>
-          <tr><th>Customer</th><th>Complaints</th><th>Risk Score</th><th>Risk Level</th><th>Risk Indicators</th></tr>
-        </thead>
+        <thead><tr><th>Customer</th><th>Complaints</th><th>Risk Score</th><th>Risk Level</th><th>Risk Indicators</th></tr></thead>
         <tbody id="riskTableBody"></tbody>
       </table>
     </div>
@@ -316,8 +280,8 @@ h1{font-size:24px}
     <h2>AI Decision Assistant</h2>
     <p class="muted">Ask questions about complaint patterns and management decisions.</p>
     <div class="assistant-box">
-      <label for="assistantQuestion">Your question</label>
-      <input id="assistantQuestion" placeholder="Example: Which department has the most complaints?">
+      <label>Your question</label>
+      <input id="assistantQuestion" placeholder="Which department has the most complaints?">
       <button onclick="askAssistant()">Ask AI Assistant</button>
       <div class="quick-questions">
         <button onclick="quickAsk('What is the most common complaint?')">Most common complaint</button>
@@ -336,32 +300,21 @@ h1{font-size:24px}
       <input id="searchInput" placeholder="Search complaints..." oninput="searchComplaints()">
       <select id="statusFilter" onchange="searchComplaints()">
         <option value="">All Statuses</option>
-        <option value="Pending">Pending</option>
-        <option value="Resolved">Resolved</option>
+        <option>Pending</option><option>Resolved</option>
       </select>
       <select id="priorityFilter" onchange="searchComplaints()">
         <option value="">All Priorities</option>
-        <option value="High">High</option>
-        <option value="Medium">Medium</option>
-        <option value="Low">Low</option>
+        <option>High</option><option>Medium</option><option>Low</option>
       </select>
       <select id="sentimentFilter" onchange="searchComplaints()">
         <option value="">All Sentiments</option>
-        <option value="Positive">Positive</option>
-        <option value="Neutral">Neutral</option>
-        <option value="Negative">Negative</option>
+        <option>Positive</option><option>Neutral</option><option>Negative</option>
       </select>
     </div>
     <button onclick="resetFilters()">Reset Filters</button>
     <div class="table-wrap">
       <table>
-        <thead>
-          <tr>
-            <th>Customer</th><th>Email</th><th>Category</th>
-            <th>Priority</th><th>Sentiment</th><th>Department</th>
-            <th>Status</th><th>Assigned To</th><th>Actions</th>
-          </tr>
-        </thead>
+        <thead><tr><th>Customer</th><th>Email</th><th>Category</th><th>Priority</th><th>Sentiment</th><th>Department</th><th>Status</th><th>Assigned To</th><th>Actions</th></tr></thead>
         <tbody id="complaintTable"></tbody>
       </table>
     </div>
@@ -373,29 +326,22 @@ h1{font-size:24px}
     <p class="muted">Manage staff members and their company roles.</p>
     <div class="user-management">
       <h3>Add New Staff User</h3>
-      <p class="muted">Create staff accounts through Supabase Authentication, then assign their company role.</p>
       <form id="addUserForm">
         <input id="newUserName" placeholder="Staff Name" required>
         <input id="newUserEmail" type="email" placeholder="Staff Email" required>
-        <select id="newUserRole">
-          <option value="Employee">Employee</option>
-          <option value="Admin">Admin</option>
-        </select>
+        <select id="newUserRole"><option>Employee</option><option>Admin</option></select>
         <button type="submit">Add Staff Member</button>
       </form>
-      <p class="muted">Staff accounts must first be created in Supabase Authentication. This form manages organization membership only.</p>
+      <p class="muted">Staff accounts must first be created in Supabase Authentication. Membership management requires a secure server endpoint.</p>
     </div>
     <h3>Registered Staff</h3>
     <div class="table-wrap">
       <table>
-        <thead>
-          <tr><th>User ID</th><th>Email</th><th>Role</th><th>Action</th></tr>
-        </thead>
+        <thead><tr><th>User ID</th><th>Email</th><th>Role</th><th>Action</th></tr></thead>
         <tbody id="usersTable"></tbody>
       </table>
     </div>
   </div>
-
 </section>
 
 <div id="detailsModal" class="modal-overlay">
@@ -405,957 +351,506 @@ h1{font-size:24px}
     <div id="detailsContent"></div>
   </div>
 </div>
-
 </main>
 
 <footer>SmartCare AI · Intelligent Customer Support Automation · Demo Project</footer>
-</body>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* =====================================
-   SUPABASE CONFIGURATION
-===================================== */
-
 const SUPABASE_URL = "https://vacfypqodixymhonndko.supabase.co";
 const SUPABASE_KEY = "sb_publishable_C_y3WC4mg2d_6KoNhaxGOA_9D9zSRae";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $ = id => document.getElementById(id);
 
 let currentUser = null;
 let currentOrganization = null;
 let currentRole = null;
 let complaints = [];
 let staffMembers = [];
+let complaintsChannel = null;
 
-/* =====================================
-   PAGE NAVIGATION
-===================================== */
-
-function showPage(page) {
-  document.getElementById("customerPage").classList.toggle("hidden", page !== "customer");
-  document.getElementById("loginPage").classList.toggle("hidden", page !== "login");
-  document.getElementById("adminPage").classList.toggle("hidden", page !== "admin");
-
-  document.getElementById("customerTab").classList.toggle("active", page === "customer");
-  document.getElementById("staffLoginTab").classList.toggle("active", page === "login");
-  document.getElementById("adminTab").classList.toggle("active", page === "admin");
+function showPage(page){
+  $("customerPage").classList.toggle("hidden",page!=="customer");
+  $("loginPage").classList.toggle("hidden",page!=="login");
+  $("adminPage").classList.toggle("hidden",page!=="admin" || !currentUser);
+  $("customerTab").classList.toggle("active",page==="customer");
+  $("staffLoginTab").classList.toggle("active",page==="login");
+  $("adminTab").classList.toggle("active",page==="admin");
 }
 
-function applyPermissions() {
-  const isAdmin = currentRole === "Admin";
-
-  document.querySelectorAll(".admin-only").forEach(element => {
-    element.classList.toggle("hidden", !isAdmin);
-  });
-
-  document.getElementById("userManagementPanel").classList.toggle("hidden", !isAdmin);
-  document.getElementById("clearRecordsButton").classList.toggle("hidden", !isAdmin);
-
-  document.getElementById("adminTab").classList.remove("hidden");
+function fillDemoLogin(){
+  $("loginEmail").value="admin@smartcare.demo";
+  $("loginPassword").value="SmartCare2026";
+  $("loginError").classList.add("hidden");
+  $("loginBtn").focus();
 }
 
-/* =====================================
-   AUTHENTICATION
-===================================== */
+function applyPermissions(){
+  const isAdmin=currentRole==="Admin";
+  document.querySelectorAll(".admin-only").forEach(el=>el.classList.toggle("hidden",!isAdmin));
+  $("userManagementPanel").classList.toggle("hidden",!isAdmin);
+  $("clearRecordsButton").classList.toggle("hidden",!isAdmin);
+  $("adminTab").classList.remove("hidden");
+  $("logoutTab").classList.remove("hidden");
+  $("staffLoginTab").classList.add("hidden");
+  $("welcomeText").textContent="Welcome to SmartCare AI. Role: "+currentRole;
+}
 
-async function login(event) {
+async function login(event){
   event.preventDefault();
-
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-  const errorBox = document.getElementById("loginError");
-
-  errorBox.classList.add("hidden");
-
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    errorBox.textContent = error.message;
-    errorBox.classList.remove("hidden");
-    return;
+  const email=$("loginEmail").value.trim();
+  const password=$("loginPassword").value;
+  $("loginError").classList.add("hidden");
+  $("loginBtn").disabled=true;
+  $("loginBtn").textContent="Signing in...";
+  try{
+    const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+    if(error) throw error;
+    currentUser=data.user;
+    await loadOrganization();
+  }catch(error){
+    $("loginError").textContent=error.message;
+    $("loginError").classList.remove("hidden");
+  }finally{
+    $("loginBtn").disabled=false;
+    $("loginBtn").textContent="Login";
   }
-
-  currentUser = data.user;
-
-  await loadOrganization();
 }
 
-async function loadOrganization() {
-  const { data: memberships, error } = await supabaseClient
+async function loadOrganization(){
+  const {data:memberships,error}=await supabaseClient
     .from("organization_members")
     .select("organization_id, role")
-    .eq("user_id", currentUser.id);
-
-  if (error || !memberships || memberships.length === 0) {
+    .eq("user_id",currentUser.id);
+  if(error || !memberships || memberships.length!==1){
     await supabaseClient.auth.signOut();
-    currentUser = null;
-
-    const errorBox = document.getElementById("loginError");
-    errorBox.textContent = "No company membership was found for this account.";
-    errorBox.classList.remove("hidden");
+    currentUser=null;
+    const message=error ? error.message :
+      memberships && memberships.length>1 ?
+      "Multiple company memberships found." :
+      "No company membership was found for this account.";
+    $("loginError").textContent=message;
+    $("loginError").classList.remove("hidden");
+    showPage("login");
     return;
   }
-
-  if (memberships.length > 1) {
-    await supabaseClient.auth.signOut();
-    currentUser = null;
-
-    const errorBox = document.getElementById("loginError");
-    errorBox.textContent = "This account belongs to multiple companies. Company selection must be configured.";
-    errorBox.classList.remove("hidden");
-    return;
-  }
-
-  currentOrganization = memberships[0].organization_id;
-  currentRole = memberships[0].role;
-
+  currentOrganization=memberships[0].organization_id;
+  currentRole=memberships[0].role;
   applyPermissions();
-
   await loadComplaints();
   await loadStaff();
-
+  subscribeToComplaintChanges();
   showPage("admin");
   renderDashboard();
 }
 
-async function logout() {
-  await supabaseClient.auth.signOut();
-
-  currentUser = null;
-  currentOrganization = null;
-  currentRole = null;
-  complaints = [];
-  staffMembers = [];
-
-  document.getElementById("adminTab").classList.add("hidden");
-
-  document.querySelectorAll(".admin-only").forEach(element => {
-    element.classList.add("hidden");
-  });
-
-  document.getElementById("userManagementPanel").classList.add("hidden");
-
+function resetSessionUI(){
+  currentUser=null;
+  currentOrganization=null;
+  currentRole=null;
+  complaints=[];
+  staffMembers=[];
+  if(complaintsChannel){
+    supabaseClient.removeChannel(complaintsChannel);
+    complaintsChannel=null;
+  }
+  $("adminTab").classList.add("hidden");
+  $("logoutTab").classList.add("hidden");
+  $("staffLoginTab").classList.remove("hidden");
+  document.querySelectorAll(".admin-only").forEach(el=>el.classList.add("hidden"));
+  $("userManagementPanel").classList.add("hidden");
+  $("complaintTable").innerHTML="";
+  $("usersTable").innerHTML="";
+  $("loginPassword").value="";
+  closeDetails();
   showPage("customer");
 }
 
-document.getElementById("loginForm").addEventListener("submit", login);
+async function logout(){
+  const {error}=await supabaseClient.auth.signOut();
+  if(error){alert(error.message);return;}
+  resetSessionUI();
+}
 
-/* =====================================
-   DATABASE: COMPLAINTS
-===================================== */
+$("loginForm").addEventListener("submit",login);
 
-async function loadComplaints() {
-  const { data, error } = await supabaseClient
-    .from("complaints")
-    .select("*")
-    .eq("organization_id", currentOrganization)
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    alert("Unable to load complaints: " + error.message);
-    return;
-  }
-
-  complaints = data || [];
+async function loadComplaints(){
+  if(!currentOrganization)return;
+  const {data,error}=await supabaseClient.from("complaints")
+    .select("*").eq("organization_id",currentOrganization)
+    .order("created_at",{ascending:false});
+  if(error){alert("Unable to load complaints: "+error.message);return;}
+  complaints=data||[];
   renderDashboard();
 }
 
-async function saveComplaint(record) {
-  const payload = {
-    organization_id: currentOrganization,
-    customer_name: record.customer_name,
-    customer_email: record.customer_email,
-    order_id: record.order_id,
-    previous_purchases: record.previous_purchases,
-    complaint_type: record.complaint_type,
-    description: record.description,
-    ai_category: record.ai_category,
-    priority: record.priority,
-    department: record.department,
-    sentiment: record.sentiment,
-    suggested_solution: record.suggested_solution,
-    customer_reply: record.customer_reply,
-    summary: record.summary,
-    customer_type: record.customer_type,
-    status: "Pending",
-    created_by: currentUser ? currentUser.id : null
-  };
-
-  const { data, error } = await supabaseClient
-    .from("complaints")
-    .insert(payload)
-    .select()
-    .single();
-
-  if (error) throw error;
-
-  complaints.unshift(data);
-  renderDashboard();
-
-  return data;
-}
-
-/* =====================================
-   CUSTOMER COMPLAINT SUBMISSION
-===================================== */
-
-document.getElementById("complaintForm").addEventListener("submit", async function(event) {
+$("complaintForm").addEventListener("submit",async function(event){
   event.preventDefault();
-
-  const button = document.getElementById("submitBtn");
-  const result = document.getElementById("result");
-
-  const customer = document.getElementById("customer").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const orderId = document.getElementById("orderId").value.trim();
-  const purchases = Number(document.getElementById("purchaseCount").value || 0);
-  const category = document.getElementById("category").value;
-  const message = document.getElementById("message").value.trim();
-
-  button.disabled = true;
-  button.textContent = "Analyzing your complaint...";
-  result.style.display = "block";
-  result.textContent = "Please wait while our AI assistant analyzes your complaint.";
-
-  try {
-    const response = await fetch(
-      "https://lfbpel.app.n8n.cloud/webhook/smartcare",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          customer,
-          email,
-          orderId,
-          previousPurchases: purchases,
-          category,
-          message,
-          channel: "SmartCare AI Website"
-        })
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error("AI service returned HTTP " + response.status);
+  const button=$("submitBtn"), result=$("result");
+  const customer=$("customer").value.trim();
+  const email=$("email").value.trim();
+  const orderId=$("orderId").value.trim();
+  const purchases=Number($("purchaseCount").value||0);
+  const category=$("category").value;
+  const message=$("message").value.trim();
+  button.disabled=true;
+  button.textContent="Analyzing your complaint...";
+  result.style.display="block";
+  result.textContent="Please wait while our AI assistant analyzes your complaint.";
+  try{
+    const response=await fetch("https://lfbpel.app.n8n.cloud/webhook/smartcare",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({customer,email,orderId,previousPurchases:purchases,category,message,channel:"SmartCare AI Website"})
+    });
+    if(!response.ok)throw new Error("AI service returned HTTP "+response.status);
+    const payload=await response.json();
+    let aiResult=payload.analysis??payload;
+    if(typeof aiResult==="string"){
+      aiResult=JSON.parse(aiResult.replace(/```json|```/g,"").trim());
     }
-
-   const payload = await response.json();
-let aiResult = payload.analysis ?? payload;
-
-if (typeof aiResult === "string") {
-  aiResult = JSON.parse(
-    aiResult.replace(/```json|```/g, "").trim()
-  );
-}
-
-if (!aiResult || typeof aiResult !== "object" || Array.isArray(aiResult)) {
-  throw new Error("Invalid AI analysis response.");
-}
-
-const record = {
-  customer_name: customer,
-  customer_email: email,
-  order_id: orderId,
-  previous_purchases: purchases,
-  complaint_type: category,
-  description: message,
-  ai_category: aiResult.category || aiResult.complaintCategory || category,
-  priority: aiResult.priority || "Medium",
-  department: aiResult.department || "Customer Support",
-  sentiment: aiResult.sentiment || "Neutral",
-  suggested_solution: aiResult.suggested_solution || aiResult.suggestedSolution || aiResult.solution || "",
-  customer_reply: aiResult.customerReply || aiResult.customer_reply || aiResult.reply || "",
-  summary: aiResult.summary || message,
-  customer_type: purchases >= 3 ? "Loyal" : "Regular"
-};
-    /*
-      Public complaint submission is intentionally not written
-      directly to the protected complaints table.
-      A secure server-side endpoint must validate the request,
-      identify the company and enforce subscription limits.
-    */
-
-    result.textContent =
-      "Your complaint was analyzed successfully.\n\n" +
-      "Category: " + record.ai_category + "\n" +
-      "Priority: " + record.priority + "\n" +
-      "Department: " + record.department + "\n" +
-      "Sentiment: " + record.sentiment + "\n\n" +
-      "Suggested Solution: " + record.suggested_solution + "\n\n" +
-      "AI Customer Reply: " + record.customer_reply +
-      "\n\nYour complaint has been recorded successfully.";
-
-  } catch (error) {
-    result.textContent =
-      "Unable to process your complaint: " + error.message;
-  } finally {
-    button.disabled = false;
-    button.textContent = "Submit Complaint";
+    if(!aiResult||typeof aiResult!=="object"||Array.isArray(aiResult)){
+      throw new Error("Invalid AI analysis response.");
+    }
+    const record={
+      ai_category:aiResult.category||aiResult.complaintCategory||category,
+      priority:aiResult.priority||"Medium",
+      department:aiResult.department||"Customer Support",
+      sentiment:aiResult.sentiment||"Neutral",
+      suggested_solution:aiResult.suggested_solution||aiResult.suggestedSolution||aiResult.solution||"",
+      customer_reply:aiResult.customerReply||aiResult.customer_reply||aiResult.reply||""
+    };
+    result.textContent=
+      "Your complaint was analyzed successfully.\n\n"+
+      "Category: "+record.ai_category+"\n"+
+      "Priority: "+record.priority+"\n"+
+      "Department: "+record.department+"\n"+
+      "Sentiment: "+record.sentiment+"\n\n"+
+      "Suggested Solution: "+record.suggested_solution+"\n\n"+
+      "AI Customer Reply: "+record.customer_reply;
+  }catch(error){
+    result.textContent="Unable to process your complaint: "+error.message;
+  }finally{
+    button.disabled=false;
+    button.textContent="Submit Complaint";
   }
 });
 
-/* =====================================
-   STAFF MEMBERS
-===================================== */
-
-async function loadStaff() {
-  if (!currentOrganization) return;
-
-  const { data, error } = await supabaseClient
-    .from("organization_members")
-    .select("user_id, role")
-    .eq("organization_id", currentOrganization);
-
-  if (error) {
-    console.error(error);
-    return;
-  }
-
-  staffMembers = data || [];
+async function loadStaff(){
+  if(!currentOrganization)return;
+  const {data,error}=await supabaseClient.from("organization_members")
+    .select("user_id, role").eq("organization_id",currentOrganization);
+  if(error){console.error(error);return;}
+  staffMembers=data||[];
   renderStaff();
 }
 
-function renderStaff() {
-  const table = document.getElementById("usersTable");
-
-  if (currentRole !== "Admin") return;
-
-  table.innerHTML = "";
-
-  staffMembers.forEach(member => {
-    const row = document.createElement("tr");
-
-    const idCell = document.createElement("td");
-    idCell.textContent = member.user_id;
-
-    const emailCell = document.createElement("td");
-    emailCell.textContent = member.user_id === currentUser.id
-      ? currentUser.email
-      : "Staff account";
-
-    const roleCell = document.createElement("td");
-    roleCell.textContent = member.role;
-
-    const actionCell = document.createElement("td");
-    actionCell.textContent = member.user_id === currentUser.id
-      ? "Current account"
-      : "Managed through secure server";
-
-    row.append(idCell, emailCell, roleCell, actionCell);
+function renderStaff(){
+  if(currentRole!=="Admin")return;
+  const table=$("usersTable");
+  table.innerHTML="";
+  staffMembers.forEach(member=>{
+    const row=document.createElement("tr");
+    [
+      member.user_id,
+      member.user_id===currentUser.id?currentUser.email:"Staff account",
+      member.role,
+      member.user_id===currentUser.id?"Current account":"Managed through secure server"
+    ].forEach(value=>{
+      const cell=document.createElement("td");
+      cell.textContent=value;
+      row.appendChild(cell);
+    });
     table.appendChild(row);
   });
 }
 
-document.getElementById("addUserForm").addEventListener("submit", async function(event) {
+$("addUserForm").addEventListener("submit",event=>{
   event.preventDefault();
-
-  if (currentRole !== "Admin") {
-    alert("Administrator access required.");
-    return;
-  }
-
-  alert(
-    "Staff creation requires a secure server-side invitation endpoint. " +
-    "Do not create staff passwords in the browser."
-  );
+  alert("Staff creation requires a secure server-side invitation endpoint. Create the account and membership in Supabase.");
 });
 
-/* =====================================
-   COMPLAINT MANAGEMENT
-===================================== */
-
-async function resolveComplaint(id) {
-  if (!currentUser) return;
-
-  const { error } = await supabaseClient
-    .from("complaints")
-    .update({
-      status: "Resolved",
-      updated_at: new Date().toISOString()
-    })
-    .eq("id", id)
-    .eq("organization_id", currentOrganization);
-
-  if (error) {
-    alert(error.message);
-    return;
-  }
-
+async function resolveComplaint(id){
+  if(!currentUser||!currentOrganization)return;
+  const {error}=await supabaseClient.from("complaints")
+    .update({status:"Resolved",updated_at:new Date().toISOString()})
+    .eq("id",id).eq("organization_id",currentOrganization);
+  if(error){alert(error.message);return;}
   await loadComplaints();
 }
 
-async function assignEmployee(id, userId) {
-  if (currentRole !== "Admin") {
-    alert("Administrator access required.");
-    return;
-  }
-
-  const { error } = await supabaseClient
-    .from("complaints")
-    .update({ assigned_to: userId })
-    .eq("id", id)
-    .eq("organization_id", currentOrganization);
-
-  if (error) {
-    alert(error.message);
-    return;
-  }
-
+async function assignEmployee(id,userId){
+  if(currentRole!=="Admin")return;
+  const {error}=await supabaseClient.from("complaints")
+    .update({assigned_to:userId}).eq("id",id)
+    .eq("organization_id",currentOrganization);
+  if(error){alert(error.message);return;}
   await loadComplaints();
 }
 
-async function clearRecords() {
-  if (currentRole !== "Admin") {
-    alert("Administrator access required.");
-    return;
-  }
-
-  if (!confirm("Delete all complaints belonging to this company?")) return;
-
-  const { error } = await supabaseClient
-    .from("complaints")
-    .delete()
-    .eq("organization_id", currentOrganization);
-
-  if (error) {
-    alert(error.message);
-    return;
-  }
-
+async function clearRecords(){
+  if(currentRole!=="Admin")return;
+  if(!confirm("Delete ALL complaints belonging to this company?"))return;
+  const {error}=await supabaseClient.from("complaints")
+    .delete().eq("organization_id",currentOrganization);
+  if(error){alert(error.message);return;}
   await loadComplaints();
 }
 
-function renderComplaints(records = complaints) {
-  const table = document.getElementById("complaintTable");
-  table.innerHTML = "";
-
-  if (!records.length) {
-    const row = document.createElement("tr");
-    const cell = document.createElement("td");
-    cell.colSpan = 9;
-    cell.className = "empty";
-    cell.textContent = "No complaints found.";
-    row.appendChild(cell);
-    table.appendChild(row);
-    return;
+function renderComplaints(records=complaints){
+  const table=$("complaintTable");
+  table.innerHTML="";
+  if(!records.length){
+    const row=document.createElement("tr"),cell=document.createElement("td");
+    cell.colSpan=9;cell.className="empty";cell.textContent="No complaints found.";
+    row.appendChild(cell);table.appendChild(row);return;
   }
-
-  records.forEach(item => {
-    const row = document.createElement("tr");
-
-    const values = [
-      item.customer_name,
-      item.customer_email,
-      item.ai_category || item.complaint_type,
-      item.priority,
-      item.sentiment,
-      item.department,
-      item.status
-    ];
-
-    values.forEach(value => {
-      const cell = document.createElement("td");
-      cell.textContent = value || "-";
-      row.appendChild(cell);
+  records.forEach(item=>{
+    const row=document.createElement("tr");
+    [
+      item.customer_name,item.customer_email,item.ai_category||item.complaint_type,
+      item.priority,item.sentiment,item.department,item.status,item.assigned_to||"Unassigned"
+    ].forEach(value=>{
+      const cell=document.createElement("td");
+      cell.textContent=value||"-";row.appendChild(cell);
     });
-
-    const assignedCell = document.createElement("td");
-    assignedCell.textContent = item.assigned_to || "Unassigned";
-    row.appendChild(assignedCell);
-
-    const actionCell = document.createElement("td");
-
-    const detailsButton = document.createElement("button");
-    detailsButton.textContent = "View";
-    detailsButton.onclick = () => viewDetails(item.id);
-
-    const resolveButton = document.createElement("button");
-    resolveButton.textContent = "Resolve";
-    resolveButton.disabled = item.status === "Resolved";
-    resolveButton.onclick = () => resolveComplaint(item.id);
-
-    actionCell.append(detailsButton, resolveButton);
-    row.appendChild(actionCell);
-
-    table.appendChild(row);
+    const actions=document.createElement("td");
+    const view=document.createElement("button");
+    view.textContent="View";view.onclick=()=>viewDetails(item.id);
+    const resolve=document.createElement("button");
+    resolve.textContent="Resolve";resolve.disabled=item.status==="Resolved";
+    resolve.onclick=()=>resolveComplaint(item.id);
+    actions.append(view,resolve);row.appendChild(actions);table.appendChild(row);
   });
 }
 
-function searchComplaints() {
-  const search = document.getElementById("searchInput").value.toLowerCase();
-  const status = document.getElementById("statusFilter").value;
-  const priority = document.getElementById("priorityFilter").value;
-  const sentiment = document.getElementById("sentimentFilter").value;
-
-  const filtered = complaints.filter(item => {
-    const text = [
-      item.customer_name,
-      item.customer_email,
-      item.order_id,
-      item.description
-    ].join(" ").toLowerCase();
-
-    return text.includes(search) &&
-      (!status || item.status === status) &&
-      (!priority || item.priority === priority) &&
-      (!sentiment || item.sentiment === sentiment);
-  });
-
-  renderComplaints(filtered);
+function searchComplaints(){
+  const search=$("searchInput").value.toLowerCase();
+  const status=$("statusFilter").value,priority=$("priorityFilter").value,sentiment=$("sentimentFilter").value;
+  renderComplaints(complaints.filter(item=>{
+    const text=[item.customer_name,item.customer_email,item.order_id,item.description].join(" ").toLowerCase();
+    return text.includes(search)&&(!status||item.status===status)&&
+      (!priority||item.priority===priority)&&(!sentiment||item.sentiment===sentiment);
+  }));
 }
 
-function resetFilters() {
-  document.getElementById("searchInput").value = "";
-  document.getElementById("statusFilter").value = "";
-  document.getElementById("priorityFilter").value = "";
-  document.getElementById("sentimentFilter").value = "";
+function resetFilters(){
+  ["searchInput","statusFilter","priorityFilter","sentimentFilter"].forEach(id=>$(id).value="");
   renderComplaints();
 }
 
-/* =====================================
-   COMPLAINT DETAILS
-===================================== */
-
-function viewDetails(id) {
-  const item = complaints.find(x => x.id === id);
-  if (!item) return;
-
-  const content = document.getElementById("detailsContent");
-  content.innerHTML = "";
-
-  const fields = [
-    ["Customer", item.customer_name],
-    ["Email", item.customer_email],
-    ["Order ID", item.order_id],
-    ["Complaint", item.description],
-    ["Category", item.ai_category],
-    ["Priority", item.priority],
-    ["Department", item.department],
-    ["Sentiment", item.sentiment],
-    ["Status", item.status],
-    ["Suggested Solution", item.suggested_solution],
-    ["Customer Reply", item.customer_reply],
-    ["Summary", item.summary]
-  ];
-
-  fields.forEach(([label, value]) => {
-    const div = document.createElement("div");
-    div.className = "detail-item";
-
-    const strong = document.createElement("strong");
-    strong.textContent = label + ": ";
-
-    div.append(strong, document.createTextNode(value || "-"));
-    content.appendChild(div);
+function viewDetails(id){
+  const item=complaints.find(x=>x.id===id);
+  if(!item)return;
+  const content=$("detailsContent");content.innerHTML="";
+  [
+    ["Customer",item.customer_name],["Email",item.customer_email],
+    ["Order ID",item.order_id],["Complaint",item.description],
+    ["Category",item.ai_category],["Priority",item.priority],
+    ["Department",item.department],["Sentiment",item.sentiment],
+    ["Status",item.status],["Suggested Solution",item.suggested_solution],
+    ["Customer Reply",item.customer_reply],["Summary",item.summary]
+  ].forEach(([label,value])=>{
+    const div=document.createElement("div");div.className="detail-item";
+    const strong=document.createElement("strong");strong.textContent=label+": ";
+    div.append(strong,document.createTextNode(value||"-"));content.appendChild(div);
   });
-
-  document.getElementById("detailsModal").style.display = "flex";
+  $("detailsModal").style.display="flex";
 }
 
-function closeDetails() {
-  document.getElementById("detailsModal").style.display = "none";
-}
+function closeDetails(){$("detailsModal").style.display="none";}
 
-/* =====================================
-   DASHBOARD AND ANALYTICS
-===================================== */
-
-function renderDashboard() {
-  if (!currentUser) return;
-
-  const count = key => complaints.filter(x => x[key]).length;
-
-  document.getElementById("total").textContent = complaints.length;
-  document.getElementById("highCount").textContent = complaints.filter(x => x.priority === "High").length;
-  document.getElementById("pending").textContent = complaints.filter(x => x.status === "Pending").length;
-  document.getElementById("resolved").textContent = complaints.filter(x => x.status === "Resolved").length;
-  document.getElementById("loyal").textContent = complaints.filter(x => x.customer_type === "Loyal").length;
-  document.getElementById("regular").textContent = complaints.filter(x => x.customer_type === "Regular").length;
-  document.getElementById("positive").textContent = complaints.filter(x => x.sentiment === "Positive").length;
-  document.getElementById("neutral").textContent = complaints.filter(x => x.sentiment === "Neutral").length;
-  document.getElementById("negative").textContent = complaints.filter(x => x.sentiment === "Negative").length;
-
+function renderDashboard(){
+  if(!currentUser)return;
+  $("total").textContent=complaints.length;
+  const counts=[
+    ["highCount","priority","High"],["pending","status","Pending"],
+    ["resolved","status","Resolved"],["loyal","customer_type","Loyal"],
+    ["regular","customer_type","Regular"],["positive","sentiment","Positive"],
+    ["neutral","sentiment","Neutral"],["negative","sentiment","Negative"]
+  ];
+  counts.forEach(([id,key,value])=>$(id).textContent=complaints.filter(x=>x[key]===value).length);
   renderComplaints();
-  renderBusinessIntelligence();
-  renderRiskAnalysis();
-  drawChart();
-}
-
-function drawChart() {
-  const canvas = document.getElementById("priorityChart");
-  if (!canvas) return;
-
-  const ctx = canvas.getContext("2d");
-  const width = canvas.width = canvas.clientWidth * devicePixelRatio;
-  const height = canvas.height = canvas.clientHeight * devicePixelRatio;
-
-  ctx.clearRect(0, 0, width, height);
-
-  const values = [
-    complaints.filter(x => x.priority === "High").length,
-    complaints.filter(x => x.priority === "Medium").length,
-    complaints.filter(x => x.priority === "Low").length
-  ];
-
-  const labels = ["High", "Medium", "Low"];
-  const max = Math.max(1, ...values);
-  const barWidth = width / 6;
-
-  ctx.font = `${13 * devicePixelRatio}px Arial`;
-  ctx.fillStyle = "#62748a";
-
-  values.forEach((value, index) => {
-    const x = (index * 2 + 0.7) * barWidth;
-    const barHeight = (value / max) * (height * 0.68);
-    const y = height * 0.78 - barHeight;
-
-    ctx.fillStyle = "#087E8B";
-    ctx.fillRect(x, y, barWidth, barHeight);
-
-    ctx.fillStyle = "#62748a";
-    ctx.fillText(labels[index] + ": " + value, x, height * 0.94);
-  });
-}
-
-/* =====================================
-   BUSINESS INTELLIGENCE
-===================================== */
-
-function renderBusinessIntelligence() {
-  if (currentRole !== "Admin") return;
-
-  const categories = {};
-  const departments = {};
-
-  complaints.forEach(item => {
-    const category = item.ai_category || item.complaint_type || "Other";
-    const department = item.department || "Unassigned";
-
-    categories[category] = (categories[category] || 0) + 1;
-    departments[department] = (departments[department] || 0) + 1;
-  });
-
-  const mostCommon = Object.entries(categories).sort((a,b) => b[1]-a[1])[0];
-  const mostDepartment = Object.entries(departments).sort((a,b) => b[1]-a[1])[0];
-
-  document.getElementById("commonCategory").textContent = mostCommon ? mostCommon[0] : "-";
-  document.getElementById("commonDepartment").textContent = mostDepartment ? mostDepartment[0] : "-";
-  document.getElementById("negativeComplaints").textContent =
-    complaints.filter(x => x.sentiment === "Negative").length;
-
-  renderBars("rootCauseBars", categories);
-  renderBars("departmentBars", departments);
-
-  const trends = {};
-  for (let i = 6; i >= 0; i--) {
-    const date = new Date();
-    date.setDate(date.getDate() - i);
-    const key = date.toLocaleDateString();
-    trends[key] = 0;
+  if(currentRole==="Admin"){
+    renderBusinessIntelligence();
+    renderRiskAnalysis();
+    drawChart();
   }
+}
 
-  complaints.forEach(item => {
-    const key = new Date(item.created_at).toLocaleDateString();
-    if (key in trends) trends[key]++;
+function drawChart(){
+  const canvas=$("priorityChart"),ctx=canvas.getContext("2d");
+  const ratio=window.devicePixelRatio||1;
+  const width=canvas.width=canvas.clientWidth*ratio;
+  const height=canvas.height=canvas.clientHeight*ratio;
+  ctx.clearRect(0,0,width,height);
+  const labels=["High","Medium","Low"];
+  const values=labels.map(label=>complaints.filter(x=>x.priority===label).length);
+  const max=Math.max(1,...values),barWidth=width/6;
+  ctx.font=`${13*ratio}px Arial`;
+  values.forEach((value,index)=>{
+    const x=(index*2+.7)*barWidth;
+    const barHeight=value/max*height*.68;
+    ctx.fillStyle="#087E8B";
+    ctx.fillRect(x,height*.78-barHeight,barWidth,barHeight);
+    ctx.fillStyle="#62748a";
+    ctx.fillText(labels[index]+": "+value,x,height*.94);
   });
+}
 
-  renderBars("trendBars", trends);
+function renderBars(id,data){
+  const container=$(id);container.innerHTML="";
+  const entries=Object.entries(data),max=Math.max(1,...entries.map(x=>x[1]));
+  entries.forEach(([label,value])=>{
+    const row=document.createElement("div");row.className="bar-row";
+    const heading=document.createElement("div");heading.className="bar-label";
+    const name=document.createElement("span");name.textContent=label;
+    const number=document.createElement("strong");number.textContent=value;
+    heading.append(name,number);
+    const track=document.createElement("div");track.className="bar-track";
+    const fill=document.createElement("div");fill.className="bar-fill";
+    fill.style.width=value/max*100+"%";
+    track.appendChild(fill);row.append(heading,track);container.appendChild(row);
+  });
+}
 
-  const recommendations = [];
-
-  if (mostCommon) recommendations.push("Review recurring issues related to " + mostCommon[0] + ".");
-  if (mostDepartment) recommendations.push("Review workload in " + mostDepartment[0] + ".");
-  if (complaints.some(x => x.priority === "High" && x.status === "Pending")) {
+function renderBusinessIntelligence(){
+  const categories=Object.create(null),departments=Object.create(null);
+  complaints.forEach(item=>{
+    const category=item.ai_category||item.complaint_type||"Other";
+    const department=item.department||"Unassigned";
+    categories[category]=(categories[category]||0)+1;
+    departments[department]=(departments[department]||0)+1;
+  });
+  const mostCommon=Object.entries(categories).sort((a,b)=>b[1]-a[1])[0];
+  const mostDepartment=Object.entries(departments).sort((a,b)=>b[1]-a[1])[0];
+  $("commonCategory").textContent=mostCommon?mostCommon[0]:"-";
+  $("commonDepartment").textContent=mostDepartment?mostDepartment[0]:"-";
+  $("negativeComplaints").textContent=complaints.filter(x=>x.sentiment==="Negative").length;
+  renderBars("rootCauseBars",categories);
+  renderBars("departmentBars",departments);
+  const trends={};
+  for(let i=6;i>=0;i--){
+    const date=new Date();date.setDate(date.getDate()-i);
+    trends[date.toLocaleDateString()]=0;
+  }
+  complaints.forEach(item=>{
+    const key=new Date(item.created_at).toLocaleDateString();
+    if(key in trends)trends[key]++;
+  });
+  renderBars("trendBars",trends);
+  const recommendations=[];
+  if(mostCommon)recommendations.push("Review recurring issues related to "+mostCommon[0]+".");
+  if(mostDepartment)recommendations.push("Review workload in "+mostDepartment[0]+".");
+  if(complaints.some(x=>x.priority==="High"&&x.status==="Pending")){
     recommendations.push("Prioritize unresolved high-priority complaints.");
   }
-
-  if (!recommendations.length) recommendations.push("Continue monitoring complaint trends.");
-
-  document.getElementById("managementRecommendations").innerHTML = "";
-  recommendations.forEach(text => {
-    const div = document.createElement("div");
-    div.className = "recommendation";
-    div.textContent = text;
-    document.getElementById("managementRecommendations").appendChild(div);
+  if(!recommendations.length)recommendations.push("Continue monitoring complaint trends.");
+  $("managementRecommendations").innerHTML="";
+  recommendations.forEach(text=>{
+    const div=document.createElement("div");div.className="recommendation";div.textContent=text;
+    $("managementRecommendations").appendChild(div);
   });
 }
 
-function renderBars(elementId, data) {
-  const container = document.getElementById(elementId);
-  container.innerHTML = "";
-
-  const entries = Object.entries(data);
-  const max = Math.max(1, ...entries.map(x => x[1]));
-
-  entries.forEach(([label, value]) => {
-    const row = document.createElement("div");
-    row.className = "bar-row";
-
-    const heading = document.createElement("div");
-    heading.className = "bar-label";
-
-    const name = document.createElement("span");
-    name.textContent = label;
-
-    const number = document.createElement("strong");
-    number.textContent = value;
-
-    heading.append(name, number);
-
-    const track = document.createElement("div");
-    track.className = "bar-track";
-
-    const fill = document.createElement("div");
-    fill.className = "bar-fill";
-    fill.style.width = (value / max * 100) + "%";
-
-    track.appendChild(fill);
-    row.append(heading, track);
-    container.appendChild(row);
+function renderRiskAnalysis(){
+  const customers=new Map();
+  complaints.forEach(item=>{
+    const key=(item.customer_email||item.customer_name||"Unknown").toLowerCase();
+    if(!customers.has(key))customers.set(key,{name:item.customer_name||"Unknown",count:0,high:false,negative:false,pending:false});
+    const c=customers.get(key);c.count++;
+    if(item.priority==="High")c.high=true;
+    if(item.sentiment==="Negative")c.negative=true;
+    if(item.status==="Pending")c.pending=true;
   });
-}
-
-/* =====================================
-   PREDICTIVE RISK INDICATORS
-===================================== */
-
-function renderRiskAnalysis() {
-  if (currentRole !== "Admin") return;
-
-  const customers = {};
-
-  complaints.forEach(item => {
-    const key = (item.customer_email || item.customer_name || "Unknown").toLowerCase();
-
-    if (!customers[key]) {
-      customers[key] = {
-        name: item.customer_name,
-        count: 0,
-        high: false,
-        negative: false,
-        pending: false
-      };
-    }
-
-    const customer = customers[key];
-    customer.count++;
-
-    if (item.priority === "High") customer.high = true;
-    if (item.sentiment === "Negative") customer.negative = true;
-    if (item.status === "Pending") customer.pending = true;
-  });
-
-  let high = 0, medium = 0, low = 0;
-  const tbody = document.getElementById("riskTableBody");
-  tbody.innerHTML = "";
-
-  Object.values(customers).forEach(customer => {
-    let score = (customer.high ? 35 : 0) +
-      (customer.negative ? 30 : 0) +
-      (customer.pending ? 20 : 0) +
-      Math.min(15, Math.max(0, customer.count - 1) * 5);
-
-    const level = score >= 60 ? "High" : score >= 30 ? "Medium" : "Low";
-
-    if (level === "High") high++;
-    else if (level === "Medium") medium++;
-    else low++;
-
-    const row = document.createElement("tr");
-
-    [
-      customer.name,
-      customer.count,
-      score + "/100",
-      level,
-      [
-        customer.high ? "High priority" : "",
-        customer.negative ? "Negative sentiment" : "",
-        customer.pending ? "Unresolved complaint" : ""
-      ].filter(Boolean).join(", ") || "No major indicators"
-    ].forEach(value => {
-      const cell = document.createElement("td");
-      cell.textContent = value;
-      row.appendChild(cell);
+  let high=0,medium=0,low=0;
+  const tbody=$("riskTableBody"),alerts=$("earlyWarningAlerts");
+  tbody.innerHTML="";alerts.innerHTML="";
+  customers.forEach(c=>{
+    const score=(c.high?35:0)+(c.negative?30:0)+(c.pending?20:0)+Math.min(15,Math.max(0,c.count-1)*5);
+    const level=score>=60?"High":score>=30?"Medium":"Low";
+    if(level==="High")high++;else if(level==="Medium")medium++;else low++;
+    const row=document.createElement("tr");
+    [c.name,c.count,score+"/100",level,[
+      c.high?"High priority":"",c.negative?"Negative sentiment":"",c.pending?"Unresolved complaint":""
+    ].filter(Boolean).join(", ")||"No major indicators"].forEach(value=>{
+      const cell=document.createElement("td");cell.textContent=value;row.appendChild(cell);
     });
-
     tbody.appendChild(row);
-  });
-
-  document.getElementById("highRiskCount").textContent = high;
-  document.getElementById("mediumRiskCount").textContent = medium;
-  document.getElementById("lowRiskCount").textContent = low;
-
-  renderBars("riskOverviewBars", {
-    High: high,
-    Medium: medium,
-    Low: low
-  });
-
-  const alerts = document.getElementById("earlyWarningAlerts");
-  alerts.innerHTML = "";
-
-  Object.values(customers).forEach(customer => {
-    const score = (customer.high ? 35 : 0) +
-      (customer.negative ? 30 : 0) +
-      (customer.pending ? 20 : 0) +
-      Math.min(15, Math.max(0, customer.count - 1) * 5);
-
-    if (score < 30) return;
-
-    const div = document.createElement("div");
-    div.className = score >= 60 ? "warning-item" : "warning-item warning-medium";
-    div.textContent = customer.name + " has a risk score of " + score + "/100.";
-    alerts.appendChild(div);
-  });
-
-  if (!alerts.children.length) {
-    alerts.textContent = "No early warning alerts at this time.";
-  }
-}
-
-/* =====================================
-   AI DECISION ASSISTANT
-===================================== */
-
-function quickAsk(question) {
-  document.getElementById("assistantQuestion").value = question;
-  askAssistant();
-}
-
-function askAssistant() {
-  if (currentRole !== "Admin") {
-    alert("Administrator access required.");
-    return;
-  }
-
-  const question = document.getElementById("assistantQuestion").value.toLowerCase();
-  const answer = document.getElementById("assistantAnswer");
-
-  let response = "";
-
-  if (question.includes("common") || question.includes("category")) {
-    const counts = {};
-    complaints.forEach(x => {
-      const key = x.ai_category || x.complaint_type || "Other";
-      counts[key] = (counts[key] || 0) + 1;
-    });
-
-    const top = Object.entries(counts).sort((a,b) => b[1]-a[1])[0];
-    response = top ? "Most common complaint: " + top[0] + " (" + top[1] + " complaints)." : "No complaint data available.";
-  } else if (question.includes("department")) {
-    const counts = {};
-    complaints.forEach(x => {
-      const key = x.department || "Unassigned";
-      counts[key] = (counts[key] || 0) + 1;
-    });
-
-    const top = Object.entries(counts).sort((a,b) => b[1]-a[1])[0];
-    response = top ? "Department with most complaints: " + top[0] + " (" + top[1] + ")." : "No data available.";
-  } else if (question.includes("high")) {
-    response = "High priority complaints: " + complaints.filter(x => x.priority === "High").length;
-  } else if (question.includes("pending")) {
-    response = "Pending complaints: " + complaints.filter(x => x.status === "Pending").length;
-  } else if (question.includes("resolved")) {
-    response = "Resolved complaints: " + complaints.filter(x => x.status === "Resolved").length;
-  } else if (question.includes("recommend")) {
-    response = "Review recurring complaint categories, prioritize unresolved high-priority cases, and monitor department performance.";
-  } else if (question.includes("loyal")) {
-    response = "Loyal customers: " + complaints.filter(x => x.customer_type === "Loyal").length;
-  } else {
-    response = "Total complaints: " + complaints.length +
-      ". Pending: " + complaints.filter(x => x.status === "Pending").length +
-      ". Resolved: " + complaints.filter(x => x.status === "Resolved").length + ".";
-  }
-
-  answer.textContent = response;
-  answer.style.display = "block";
-}
-
-/* =====================================
-   SUBSCRIPTION DEMO
-===================================== */
-
-function selectPlan(plan) {
-  const status = document.getElementById("subscriptionStatus");
-
-  status.textContent = "Selected plan: " + plan +
-    ". This is a demonstration only. No payment has been processed and no subscription has been activated.";
-
-  ["basicPlanBadge","professionalPlanBadge","enterprisePlanBadge"].forEach(id => {
-    document.getElementById(id).innerHTML = "";
-  });
-
-  const badgeId = plan.toLowerCase() + "PlanBadge";
-  const badge = document.createElement("span");
-  badge.className = "plan-current";
-  badge.textContent = "Selected for demo";
-  document.getElementById(badgeId).appendChild(badge);
-}
-
-/* =====================================
-   REALTIME SUBSCRIPTION
-===================================== */
-
-let complaintsChannel = null;
-
-function subscribeToComplaintChanges() {
-  if (!currentOrganization) return;
-
-  if (complaintsChannel) {
-    supabaseClient.removeChannel(complaintsChannel);
-  }
-
-  complaintsChannel = supabaseClient
-    .channel("complaints-" + currentOrganization)
-    .on(
-      "postgres_changes",
-      {
-        event: "*",
-        schema: "public",
-        table: "complaints",
-        filter: "organization_id=eq." + currentOrganization
-      },
-      () => loadComplaints()
-    )
-    .subscribe();
-}
-
-/* =====================================
-   INITIAL SESSION CHECK
-===================================== */
-
-async function initializeApp() {
-  const { data } = await supabaseClient.auth.getSession();
-
-  if (data.session) {
-    currentUser = data.session.user;
-    await loadOrganization();
-
-    if (currentOrganization) {
-      subscribeToComplaintChanges();
+    if(score>=30){
+      const div=document.createElement("div");
+      div.className=score>=60?"warning-item":"warning-item warning-medium";
+      div.textContent=c.name+" has a risk score of "+score+"/100.";
+      alerts.appendChild(div);
     }
-  } else {
+  });
+  $("highRiskCount").textContent=high;$("mediumRiskCount").textContent=medium;$("lowRiskCount").textContent=low;
+  renderBars("riskOverviewBars",{High:high,Medium:medium,Low:low});
+  if(!alerts.children.length)alerts.textContent="No early warning alerts at this time.";
+}
+
+function quickAsk(question){$("assistantQuestion").value=question;askAssistant();}
+function askAssistant(){
+  if(currentRole!=="Admin")return;
+  const question=$("assistantQuestion").value.toLowerCase();
+  let response="";
+  if(question.includes("common")||question.includes("category")||question.includes("department")){
+    const counts=Object.create(null),department=question.includes("department");
+    complaints.forEach(x=>{
+      const key=department?(x.department||"Unassigned"):(x.ai_category||x.complaint_type||"Other");
+      counts[key]=(counts[key]||0)+1;
+    });
+    const top=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
+    response=top?(department?"Department with most complaints: ":"Most common complaint: ")+top[0]+" ("+top[1]+").":"No data available.";
+  }else if(question.includes("high")){
+    response="High priority complaints: "+complaints.filter(x=>x.priority==="High").length;
+  }else if(question.includes("pending")){
+    response="Pending complaints: "+complaints.filter(x=>x.status==="Pending").length;
+  }else if(question.includes("resolved")){
+    response="Resolved complaints: "+complaints.filter(x=>x.status==="Resolved").length;
+  }else if(question.includes("recommend")){
+    response="Review recurring complaint categories, prioritize unresolved high-priority cases, and monitor department performance.";
+  }else{
+    response="Total complaints: "+complaints.length+
+      ". Pending: "+complaints.filter(x=>x.status==="Pending").length+
+      ". Resolved: "+complaints.filter(x=>x.status==="Resolved").length+".";
+  }
+  $("assistantAnswer").textContent=response;$("assistantAnswer").style.display="block";
+}
+
+function selectPlan(plan){
+  $("subscriptionStatus").textContent="Selected plan: "+plan+". This is a demonstration only. No payment has been processed.";
+  ["basicPlanBadge","professionalPlanBadge","enterprisePlanBadge"].forEach(id=>$(id).innerHTML="");
+  const badge=document.createElement("span");badge.className="plan-current";badge.textContent="Selected for demo";
+  $(plan.toLowerCase()+"PlanBadge").appendChild(badge);
+}
+
+function subscribeToComplaintChanges(){
+  if(!currentOrganization)return;
+  if(complaintsChannel)supabaseClient.removeChannel(complaintsChannel);
+  complaintsChannel=supabaseClient.channel("complaints-"+currentOrganization)
+    .on("postgres_changes",{
+      event:"*",schema:"public",table:"complaints",
+      filter:"organization_id=eq."+currentOrganization
+    },()=>loadComplaints()).subscribe();
+}
+
+async function initializeApp(){
+  const {data,error}=await supabaseClient.auth.getSession();
+  if(error){showPage("customer");return;}
+  if(data.session){
+    currentUser=data.session.user;
+    await loadOrganization();
+  }else{
     showPage("customer");
   }
 }
 
-supabaseClient.auth.onAuthStateChange((event, session) => {
-  if (event === "SIGNED_OUT") {
-    currentUser = null;
-    currentOrganization = null;
-    currentRole = null;
-  }
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT")resetSessionUI();
 });
-
+window.addEventListener("resize",()=>{if(currentRole==="Admin")drawChart();});
 initializeApp();
-
 </script>
+</body>
 </html>
